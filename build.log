@@ -1,0 +1,1046 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.33kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:b6afd42430b15f2d2a4c5a02b919e98a525b785b1aaff16747d2f623364e39b6
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/timescale/timescaledb:latest-pg18
+#4 DONE 0.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [builder 1/8] FROM docker.io/timescale/timescaledb:latest-pg18@sha256:00dfb913943506ab26ec57e869633ac1c69df1564545eba89f272d4c29249ef6
+#6 DONE 0.0s
+
+#7 [stage-1 2/6] RUN apk add --no-cache     geos     proj     gdal     libxml2     json-c     protobuf-c
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 174.43kB 0.0s done
+#8 DONE 0.0s
+
+#9 [builder 6/8] COPY postgis /usr/src/postgis
+#9 CACHED
+
+#10 [builder 2/8] RUN apk add --no-cache build-base     gcc     g++     cmake     git     autoconf     automake     libtool     gettext-dev     perl     file     coreutils     geos-dev     proj-dev     gdal-dev     libxml2-dev     json-c-dev     protobuf-c-dev
+#10 CACHED
+
+#11 [builder 3/8] COPY h3-pg /usr/src/h3-pg
+#11 CACHED
+
+#12 [builder 4/8] WORKDIR /usr/src/h3-pg
+#12 CACHED
+
+#13 [builder 5/8] RUN mkdir build && cd build &&     cmake .. -DCMAKE_BUILD_TYPE=Release &&     make &&     make install
+#13 CACHED
+
+#14 [builder 7/8] WORKDIR /usr/src/postgis
+#14 CACHED
+
+#15 [builder 8/8] RUN ./autogen.sh &&     ./configure     --without-protobuf     --without-raster &&     make with_llvm=no &&     make install
+#15 0.207 LIBTOOLIZE_VER=2.5.4
+#15 0.208 LIBTOOLIZE_MAJOR_VER=2
+#15 0.208 * Running /usr/bin/libtoolize (2.5.4)
+#15 0.208    OPTIONS = --force --copy --install
+#15 0.248 libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'build-aux'.
+#15 0.248 libtoolize: copying file 'build-aux/config.guess'
+#15 0.250 libtoolize: copying file 'build-aux/config.sub'
+#15 0.252 libtoolize: copying file 'build-aux/install-sh'
+#15 0.254 libtoolize: copying file 'build-aux/ltmain.sh'
+#15 0.271 libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'macros'.
+#15 0.271 libtoolize: copying file 'macros/libtool.m4'
+#15 0.274 libtoolize: copying file 'macros/ltoptions.m4'
+#15 0.276 libtoolize: copying file 'macros/ltsugar.m4'
+#15 0.279 libtoolize: copying file 'macros/ltversion.m4'
+#15 0.281 libtoolize: copying file 'macros/lt~obsolete.m4'
+#15 0.283 libtoolize: Consider adding '-I macros' to ACLOCAL_AMFLAGS in Makefile.am.
+#15 0.285 * Running /usr/bin/aclocal (1.18.1)
+#15 0.871 * Running /usr/bin/autoconf (2.72)
+#15 1.215 ======================================
+#15 1.215 Now you are ready to run './configure'
+#15 1.215 ======================================
+#15 1.241 checking for a BSD-compatible install... /usr/bin/install -c
+#15 1.333 checking build system type... x86_64-pc-linux-musl
+#15 1.355 checking host system type... x86_64-pc-linux-musl
+#15 1.355 checking how to print strings... printf
+#15 1.356 checking for gcc... gcc
+#15 1.367 checking whether the C compiler works... yes
+#15 1.381 checking for C compiler default output file name... a.out
+#15 1.382 checking for suffix of executables... 
+#15 1.398 checking whether we are cross compiling... no
+#15 1.412 checking for suffix of object files... o
+#15 1.424 checking whether the compiler supports GNU C... yes
+#15 1.435 checking whether gcc accepts -g... yes
+#15 1.446 checking for gcc option to enable C11 features... none needed
+#15 1.483 checking for a sed that does not truncate output... /bin/sed
+#15 1.484 checking for grep that handles long lines and -e... /bin/grep
+#15 1.510 checking for egrep... /bin/grep -E
+#15 1.510 checking for fgrep... /bin/grep -F
+#15 1.511 checking for ld used by gcc... /usr/x86_64-alpine-linux-musl/bin/ld
+#15 1.514 checking if the linker (/usr/x86_64-alpine-linux-musl/bin/ld) is GNU ld... yes
+#15 1.515 checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+#15 1.515 checking the name lister (/usr/bin/nm -B) interface... BSD nm
+#15 1.525 checking whether ln -s works... yes
+#15 1.525 checking the maximum length of command line arguments... 98304
+#15 1.527 checking how to convert x86_64-pc-linux-musl file names to x86_64-pc-linux-musl format... func_convert_file_noop
+#15 1.527 checking how to convert x86_64-pc-linux-musl file names to toolchain format... func_convert_file_noop
+#15 1.527 checking for /usr/x86_64-alpine-linux-musl/bin/ld option to reload object files... -r
+#15 1.527 checking for file... file
+#15 1.528 checking for objdump... objdump
+#15 1.528 checking how to recognize dependent libraries... pass_all
+#15 1.528 checking for dlltool... no
+#15 1.528 checking how to associate runtime and link libraries... printf %s\n
+#15 1.528 checking for ranlib... ranlib
+#15 1.528 checking whether we are using Clang... no
+#15 1.537 checking whether the compiler supports GNU C... (cached) yes
+#15 1.537 checking for gcc-ar... gcc-ar
+#15 1.537 checking whether we are using Clang... (cached) no
+#15 1.537 checking whether the compiler supports GNU C... (cached) yes
+#15 1.537 checking for archiver @FILE support... @
+#15 1.553 checking for strip... strip
+#15 1.553 checking for gawk... no
+#15 1.553 checking for mawk... no
+#15 1.553 checking for nawk... no
+#15 1.553 checking for awk... awk
+#15 1.553 checking command to parse /usr/bin/nm -B output from gcc object... ok
+#15 1.583 checking for sysroot... no
+#15 1.583 checking for a working dd... /bin/dd
+#15 1.585 checking how to truncate binary pipes... /bin/dd bs=4096 count=1
+#15 1.594 checking for mt... no
+#15 1.594 checking if : is a manifest tool... no
+#15 1.596 checking for stdio.h... yes
+#15 1.606 checking for stdlib.h... yes
+#15 1.616 checking for string.h... yes
+#15 1.627 checking for inttypes.h... yes
+#15 1.639 checking for stdint.h... yes
+#15 1.651 checking for strings.h... yes
+#15 1.662 checking for sys/stat.h... yes
+#15 1.674 checking for sys/types.h... yes
+#15 1.686 checking for unistd.h... yes
+#15 1.699 checking for dlfcn.h... yes
+#15 1.711 checking for objdir... .libs
+#15 1.737 checking if gcc supports -fno-rtti -fno-exceptions... no
+#15 1.745 checking for gcc option to produce PIC... -fPIC -DPIC
+#15 1.745 checking if gcc PIC flag -fPIC -DPIC works... yes
+#15 1.754 checking if gcc static flag -static works... yes
+#15 1.768 checking if gcc supports -c -o file.o... yes
+#15 1.781 checking if gcc supports -c -o file.o... (cached) yes
+#15 1.781 checking whether the gcc linker (/usr/x86_64-alpine-linux-musl/bin/ld -m elf_x86_64) supports shared libraries... yes
+#15 1.786 checking whether -lc should be explicitly linked in... no
+#15 1.796 checking dynamic linker characteristics... GNU/Linux ld.so
+#15 1.816 checking how to hardcode library paths into programs... immediate
+#15 1.816 checking whether stripping libraries is possible... yes
+#15 1.816 checking if libtool supports shared libraries... yes
+#15 1.816 checking whether to build shared libraries... yes
+#15 1.816 checking whether to build static libraries... yes
+#15 1.816 checking for gcc... (cached) gcc
+#15 1.827 checking whether the compiler supports GNU C... (cached) yes
+#15 1.827 checking whether gcc accepts -g... (cached) yes
+#15 1.827 checking for gcc option to enable C11 features... (cached) none needed
+#15 1.827 checking how to run the C preprocessor... gcc -E
+#15 1.853 checking for grep that handles long lines and -e... (cached) /bin/grep
+#15 1.853 checking whether byte ordering is bigendian... no
+#15 1.887 checking for cpp... /usr/bin/cpp
+#15 1.887 checking if gcc supports -fno-math-errno... yes
+#15 1.895 checking if gcc supports -fno-signed-zeros... yes
+#15 1.903 checking if gcc supports -std=gnu11... yes
+#15 1.912 checking if gcc supports --exclude-libs... yes
+#15 1.930 checking for flex... no
+#15 1.930 checking for lex... no
+#15 1.931 checking for bison... no
+#15 1.931 checking for ieeefp.h... no
+#15 1.944 checking for termios.h... yes
+#15 1.957 checking for vasprintf... yes
+#15 1.974 checking for asprintf... yes
+#15 1.990 checking for declarations of fseeko and ftello... yes
+#15 2.006 checking for codespell... no
+#15 2.006 configure: WARNING: codespell is not installed so spelling cannot be checked
+#15 2.006 checking for perl... /usr/bin/perl
+#15 2.006 checking for xsltproc... /usr/bin/xsltproc
+#15 2.006 checking for xmlcatalog... /usr/bin/xmlcatalog
+#15 2.006 checking for xmllint... /usr/bin/xmllint
+#15 2.006 checking for xml2pot... no
+#15 2.006 checking for msgmerge... configure: WARNING: xml2pot is not installed so translation template cannot be updated
+#15 2.006 /usr/bin/msgmerge
+#15 2.006 checking for msgcat... /usr/bin/msgcat
+#15 2.006 checking for msgcomm... /usr/bin/msgcomm
+#15 2.006 checking for msgattrib... /usr/bin/msgattrib
+#15 2.006 checking for msginit... /usr/bin/msginit
+#15 2.006 checking for convert... no
+#15 2.006 configure: WARNING: ImageMagick does not seem to be installed. Documentation cannot be built
+#15 2.006 checking for dblatex... no
+#15 2.006 configure: WARNING: dblatex is not installed so PDF documentation cannot be built
+#15 2.006 checking for dbtoepub... no
+#15 2.006 configure: WARNING: dbtoepub is not installed so EPUB documentation cannot be built
+#15 2.006 checking for xhtml5/docbook.xsl in URI http://cdn.docbook.org/release/xsl/current...... not found
+#15 2.007 checking for xhtml5/docbook.xsl in URI https://cdn.docbook.org/release/xsl/current...... not found
+#15 2.007 checking for xhtml5/docbook.xsl in URI http://docbook.sourceforge.net/release/xsl-ns/current...... not found
+#15 2.008 checking for xhtml5/docbook.xsl in directory /usr/share/sgml/docbook/xsl-stylesheets...... not found
+#15 2.008 checking for xhtml5/docbook.xsl in directory /usr/share/xml/docbook/stylesheet/docbook-xsl-ns...... not found
+#15 2.008 checking for xhtml5/docbook.xsl in directory /usr/share/xml/docbook/stylesheet/docbook-xsl...... not found
+#15 2.008 checking for xhtml5/docbook.xsl in directory /usr/share/xml/docbook/stylesheet/nwalsh...... not found
+#15 2.008 checking for xhtml5/docbook.xsl in directory /usr/share/sgml/docbook/stylesheet/xsl/nwalsh...... not found
+#15 2.008 checking for xhtml5/docbook.xsl in directory /opt/local/share/xsl/docbook-xsl...... not found
+#15 2.008 checking for xhtml5/docbook.xsl in directory /usr/local/opt/docbook-xsl/docbook-xsl...... not found
+#15 2.008 checking for xhtml5/docbook.xsl in directory /usr/local/share/xsl/docbook-xsl...... not found
+#15 2.008 checking for xhtml5/docbook.xsl in directory /usr/share/xsl/docbook-xsl...... not found
+#15 2.008 configure: WARNING: could not locate Docbook stylesheets required to build the html documentation
+#15 2.009 checking for pkg-config... /usr/bin/pkg-config
+#15 2.009 checking pkg-config is at least version 0.9.0... yes
+#15 2.009 checking for CUNIT... no
+#15 2.016 configure: WARNING: could not locate CUnit required for unit tests
+#15 2.016 checking for iconv.h... yes
+#15 2.029 checking for libiconv_open in -liconv... no
+#15 2.048 checking for iconv_open in -lc... yes
+#15 2.071 checking for iconvctl... no
+#15 2.091 checking for libiconvctl... no
+#15 2.109 checking for pg_config... /usr/local/bin/pg_config
+#15 2.111 checking PostgreSQL version... PostgreSQL 18.1
+#15 2.112 checking for libpq-fe.h... yes
+#15 2.127 checking for PQserverVersion in -lpq... yes
+#15 2.156 checking for xml2-config... /usr/bin/xml2-config
+#15 2.158 checking for libxml/tree.h... yes
+#15 2.180 checking for libxml/parser.h... yes
+#15 2.201 checking for libxml/xpath.h... yes
+#15 2.224 checking for libxml/xpathInternals.h... yes
+#15 2.247 checking for xmlInitParser in -lxml2... yes
+#15 2.269 checking for GEOS... yes
+#15 2.273 checking GEOS version... 3.14.1
+#15 2.273 checking GEOS numeric version... 31401
+#15 2.273 checking GEOS link flags... -lgeos_c
+#15 2.273 checking GEOS compile flags... 
+#15 2.273 checking GEOS version is supported... yes
+#15 2.273 checking for geos_c.h... yes
+#15 2.289 checking for initGEOS in -lgeos_c... yes
+#15 2.313 checking for sfcgal-config... no
+#15 2.315 checking whether make sets $(MAKE)... yes
+#15 2.317 checking for a race-free mkdir -p... /bin/mkdir -p
+#15 2.318 checking whether NLS is requested... yes
+#15 2.320 checking for msgfmt... /usr/bin/msgfmt
+#15 2.321 checking for gmsgfmt... /usr/bin/msgfmt
+#15 2.324 checking for xgettext... /usr/bin/xgettext
+#15 2.329 checking for msgmerge... (cached) /usr/bin/msgmerge
+#15 2.330 checking for ld... /usr/x86_64-alpine-linux-musl/bin/ld -m elf_x86_64
+#15 2.330 checking if the linker (/usr/x86_64-alpine-linux-musl/bin/ld -m elf_x86_64) is GNU ld... yes
+#15 2.331 checking for shared library run path origin... done
+#15 2.332 checking 32-bit host C ABI... no
+#15 2.339 checking for egrep -e... (cached) /bin/grep -E
+#15 2.339 checking for ELF binary format... yes
+#15 2.346 checking for the common suffixes of directories in the library search path... lib,lib,lib
+#15 2.348 checking for CFPreferencesCopyAppValue... no
+#15 2.357 checking for CFLocaleCopyPreferredLanguages... no
+#15 2.365 checking for GNU gettext in libc... no
+#15 2.385 checking for iconv... yes
+#15 2.403 checking for working iconv... yes
+#15 2.433 checking for GNU gettext in libintl... yes
+#15 2.451 checking whether to use NLS... yes
+#15 2.451 checking where the gettext function comes from... external libintl
+#15 2.451 checking how to link with libintl... -lintl
+#15 2.452 checking for PROJ... yes
+#15 2.459 checking for proj_api.h... no
+#15 2.473 checking for proj.h... yes
+#15 2.489 checking for pj_get_release in -lproj... no
+#15 2.509 checking for proj_info in -lproj... yes
+#15 2.546 checking for JSONC... yes
+#15 2.548 checking if gcc supports -Wall... yes
+#15 2.557 phony-revision: 
+#15 2.557 checking for PCRE2... no
+#15 2.563 checking for PCRE... no
+#15 2.569 ADDRESS_STANDARDIZER support: disabled
+#15 2.569 TIGER: Tiger geocoder support requested
+#15 2.569 TOPOLOGY: Topology support requested
+#15 2.569 RASTER: Raster support disabled
+#15 2.580 checking whether the compiler supports GNU C++... yes
+#15 2.590 checking whether gcc accepts -g... yes
+#15 2.601 checking for gcc option to enable C++11 features... none needed
+#15 2.645 checking whether gcc supports C++11 features with -std=c++11... yes
+#15 2.675 checking for main in -lc++... no
+#15 2.690 checking for main in -lstdc++... yes
+#15 2.707 enabling PostgreSQL extension support...
+#15 2.716 configure: creating ./config.status
+#15 2.815 config.status: creating GNUmakefile
+#15 2.820 config.status: creating extensions/Makefile
+#15 2.830 config.status: creating extensions/postgis/Makefile
+#15 2.840 config.status: creating extensions/postgis_topology/Makefile
+#15 2.850 config.status: creating extensions/postgis_tiger_geocoder/Makefile
+#15 2.860 config.status: creating extensions/address_standardizer/Makefile
+#15 2.871 config.status: creating liblwgeom/Makefile
+#15 2.881 config.status: creating liblwgeom/cunit/Makefile
+#15 2.891 config.status: creating liblwgeom/liblwgeom.h
+#15 2.904 config.status: creating libpgcommon/Makefile
+#15 2.914 config.status: creating libpgcommon/cunit/Makefile
+#15 2.923 config.status: creating postgis/Makefile
+#15 2.933 config.status: creating postgis/cunit/Makefile
+#15 2.943 config.status: creating postgis/sqldefines.h
+#15 2.947 config.status: creating sfcgal/Makefile
+#15 2.957 config.status: creating loader/Makefile
+#15 2.967 config.status: creating loader/cunit/Makefile
+#15 2.977 config.status: creating topology/Makefile
+#15 2.987 config.status: creating topology/test/Makefile
+#15 2.997 config.status: creating regress/Makefile
+#15 3.007 config.status: creating regress/core/Makefile
+#15 3.016 config.status: creating regress/core/tests.mk
+#15 3.021 config.status: creating regress/dumper/Makefile
+#15 3.031 config.status: creating regress/loader/Makefile
+#15 3.040 config.status: creating doc/Makefile
+#15 3.051 config.status: creating doc/Makefile.comments
+#15 3.055 config.status: creating doc/po/it_IT/Makefile
+#15 3.070 config.status: creating doc/po/pt_BR/Makefile
+#15 3.080 config.status: creating doc/po/fr/Makefile
+#15 3.091 config.status: creating doc/po/es/Makefile
+#15 3.101 config.status: creating doc/po/pl/Makefile
+#15 3.110 config.status: creating doc/po/ka/Makefile
+#15 3.120 config.status: creating doc/po/ko_KR/Makefile
+#15 3.130 config.status: creating doc/po/da/Makefile
+#15 3.139 config.status: creating doc/po/de/Makefile
+#15 3.149 config.status: creating doc/po/ja/Makefile
+#15 3.158 config.status: creating doc/po/ru/Makefile
+#15 3.167 config.status: creating doc/po/zh_Hans/Makefile
+#15 3.176 config.status: creating doc/po/ro/Makefile
+#15 3.185 config.status: creating doc/po/sv/Makefile
+#15 3.193 config.status: creating doc/po/uk/Makefile
+#15 3.202 config.status: creating doc/po/be/Makefile
+#15 3.211 config.status: creating doc/html/images/Makefile
+#15 3.225 config.status: creating utils/Makefile
+#15 3.235 config.status: creating raster/Makefile
+#15 3.245 config.status: creating raster/rt_pg/Makefile
+#15 3.254 config.status: creating deps/Makefile
+#15 3.264 config.status: creating deps/ryu/Makefile
+#15 3.276 config.status: creating deps/flatgeobuf/Makefile
+#15 3.287 config.status: creating postgis_config.h
+#15 3.292 config.status: executing libtool commands
+#15 3.299 config.status: executing po-directories commands
+#15 3.300 
+#15 3.300   PostGIS is now configured for x86_64-pc-linux-musl
+#15 3.300 
+#15 3.300  -------------- Compiler Info ------------- 
+#15 3.300   C compiler:           gcc -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2
+#15 3.300   C++ compiler (FlatGeobuf): gcc -std=c++11 -x c++ 
+#15 3.300   CPPFLAGS:               -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG 
+#15 3.300   LDFLAGS:               -lm
+#15 3.300   SQL preprocessor:     /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool
+#15 3.300   Archiver:             gcc-ar rs
+#15 3.300 
+#15 3.300  -------------- Additional Info ------------- 
+#15 3.300   Interrupt Tests:   ENABLED
+#15 3.300 
+#15 3.300  -------------- Dependencies -------------- 
+#15 3.300   GEOS config:          /usr/bin/pkg-config geos
+#15 3.300   GEOS version:         3.14.1 (31401)
+#15 3.300   PostgreSQL config:    /usr/local/bin/pg_config
+#15 3.300   PostgreSQL version:   PostgreSQL 18.1
+#15 3.300   PROJ version:         9.7.1 (90701)
+#15 3.300   Libxml2 config:       /usr/bin/xml2-config
+#15 3.300   Libxml2 version:      2.13.9
+#15 3.300   JSON-C support:       yes
+#15 3.300   protobuf support:     no
+#15 3.300   PCRE support:         not found
+#15 3.300   Perl:                 /usr/bin/perl
+#15 3.300 
+#15 3.300  --------------- Extensions --------------- 
+#15 3.300   PostgreSQL EXTENSION support:       enabled
+#15 3.300   PostGIS Raster:                     disabled
+#15 3.300   PostGIS Topology:                   enabled
+#15 3.300   SFCGAL support:                     disabled
+#15 3.300   Address Standardizer support:       disabled
+#15 3.300   PostGIS Tiger Geocoder:                   enabled
+#15 3.300 
+#15 3.300  -------- Documentation Generation -------- 
+#15 3.300   xsltproc:             /usr/bin/xsltproc
+#15 3.300   docbook xsl base:     
+#15 3.300   dblatex:              
+#15 3.300   convert:              
+#15 3.300 
+#15 3.315 /usr/bin/perl ./utils/repo_revision.pl
+#15 3.323 Wrote rev file at 3.6.0rc2-333-gf23566c23
+#15 3.323 for s in liblwgeom libpgcommon postgis regress topology  doc loader utils extensions; do \
+#15 3.323 	echo "---- Making all in ${s}"; \
+#15 3.323 	make -C ${s} all || exit 1; \
+#15 3.323 done;
+#15 3.324 ---- Making all in liblwgeom
+#15 3.325 make[1]: Entering directory '/usr/src/postgis/liblwgeom'
+#15 3.325 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o stringbuffer.lo stringbuffer.c
+#15 3.333 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c stringbuffer.c  -fPIC -DPIC -o .libs/stringbuffer.o
+#15 3.411 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c stringbuffer.c -o stringbuffer.o >/dev/null 2>&1
+#15 3.491 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o optionlist.lo optionlist.c
+#15 3.498 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c optionlist.c  -fPIC -DPIC -o .libs/optionlist.o
+#15 3.554 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c optionlist.c -o optionlist.o >/dev/null 2>&1
+#15 3.611 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o stringlist.lo stringlist.c
+#15 3.618 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c stringlist.c  -fPIC -DPIC -o .libs/stringlist.o
+#15 3.664 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c stringlist.c -o stringlist.o >/dev/null 2>&1
+#15 3.711 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o bytebuffer.lo bytebuffer.c
+#15 3.718 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c bytebuffer.c  -fPIC -DPIC -o .libs/bytebuffer.o
+#15 3.780 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c bytebuffer.c -o bytebuffer.o >/dev/null 2>&1
+#15 3.844 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o measures.lo measures.c
+#15 3.851 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c measures.c  -fPIC -DPIC -o .libs/measures.o
+#15 4.388 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c measures.c -o measures.o >/dev/null 2>&1
+#15 4.960 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o measures3d.lo measures3d.c
+#15 4.970 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c measures3d.c  -fPIC -DPIC -o .libs/measures3d.o
+#15 5.310 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c measures3d.c -o measures3d.o >/dev/null 2>&1
+#15 5.652 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o ptarray.lo ptarray.c
+#15 5.659 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c ptarray.c  -fPIC -DPIC -o .libs/ptarray.o
+#15 6.156 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c ptarray.c -o ptarray.o >/dev/null 2>&1
+#15 6.664 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lookup3.lo lookup3.c
+#15 6.672 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lookup3.c  -fPIC -DPIC -o .libs/lookup3.o
+#15 6.714 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lookup3.c -o lookup3.o >/dev/null 2>&1
+#15 6.757 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeom_api.lo lwgeom_api.c
+#15 6.765 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_api.c  -fPIC -DPIC -o .libs/lwgeom_api.o
+#15 6.872 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_api.c -o lwgeom_api.o >/dev/null 2>&1
+#15 6.981 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeom.lo lwgeom.c
+#15 6.988 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom.c  -fPIC -DPIC -o .libs/lwgeom.o
+#15 7.734 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom.c -o lwgeom.o >/dev/null 2>&1
+#15 8.493 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwpoint.lo lwpoint.c
+#15 8.501 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwpoint.c  -fPIC -DPIC -o .libs/lwpoint.o
+#15 8.572 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwpoint.c -o lwpoint.o >/dev/null 2>&1
+#15 8.646 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwline.lo lwline.c
+#15 8.653 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwline.c  -fPIC -DPIC -o .libs/lwline.o
+#15 8.880 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwline.c -o lwline.o >/dev/null 2>&1
+#15 9.108 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwpoly.lo lwpoly.c
+#15 9.116 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwpoly.c  -fPIC -DPIC -o .libs/lwpoly.o
+#15 9.249 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwpoly.c -o lwpoly.o >/dev/null 2>&1
+#15 9.392 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwtriangle.lo lwtriangle.c
+#15 9.399 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwtriangle.c  -fPIC -DPIC -o .libs/lwtriangle.o
+#15 9.448 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwtriangle.c -o lwtriangle.o >/dev/null 2>&1
+#15 9.496 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwmpoint.lo lwmpoint.c
+#15 9.503 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwmpoint.c  -fPIC -DPIC -o .libs/lwmpoint.o
+#15 9.539 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwmpoint.c -o lwmpoint.o >/dev/null 2>&1
+#15 9.575 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwmline.lo lwmline.c
+#15 9.582 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwmline.c  -fPIC -DPIC -o .libs/lwmline.o
+#15 9.670 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwmline.c -o lwmline.o >/dev/null 2>&1
+#15 9.760 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwmpoly.lo lwmpoly.c
+#15 9.767 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwmpoly.c  -fPIC -DPIC -o .libs/lwmpoly.o
+#15 9.795 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwmpoly.c -o lwmpoly.o >/dev/null 2>&1
+#15 9.824 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwboundingcircle.lo lwboundingcircle.c
+#15 9.832 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwboundingcircle.c  -fPIC -DPIC -o .libs/lwboundingcircle.o
+#15 9.933 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwboundingcircle.c -o lwboundingcircle.o >/dev/null 2>&1
+#15 10.04 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwcollection.lo lwcollection.c
+#15 10.04 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwcollection.c  -fPIC -DPIC -o .libs/lwcollection.o
+#15 10.23 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwcollection.c -o lwcollection.o >/dev/null 2>&1
+#15 10.41 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwcircstring.lo lwcircstring.c
+#15 10.41 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwcircstring.c  -fPIC -DPIC -o .libs/lwcircstring.o
+#15 10.48 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwcircstring.c -o lwcircstring.o >/dev/null 2>&1
+#15 10.55 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwcompound.lo lwcompound.c
+#15 10.56 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwcompound.c  -fPIC -DPIC -o .libs/lwcompound.o
+#15 10.79 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwcompound.c -o lwcompound.o >/dev/null 2>&1
+#15 11.02 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwcurvepoly.lo lwcurvepoly.c
+#15 11.03 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwcurvepoly.c  -fPIC -DPIC -o .libs/lwcurvepoly.o
+#15 11.12 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwcurvepoly.c -o lwcurvepoly.o >/dev/null 2>&1
+#15 11.22 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwmcurve.lo lwmcurve.c
+#15 11.23 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwmcurve.c  -fPIC -DPIC -o .libs/lwmcurve.o
+#15 11.25 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwmcurve.c -o lwmcurve.o >/dev/null 2>&1
+#15 11.26 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwmsurface.lo lwmsurface.c
+#15 11.27 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwmsurface.c  -fPIC -DPIC -o .libs/lwmsurface.o
+#15 11.29 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwmsurface.c -o lwmsurface.o >/dev/null 2>&1
+#15 11.30 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwpsurface.lo lwpsurface.c
+#15 11.31 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwpsurface.c  -fPIC -DPIC -o .libs/lwpsurface.o
+#15 11.37 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwpsurface.c -o lwpsurface.o >/dev/null 2>&1
+#15 11.42 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwtin.lo lwtin.c
+#15 11.43 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwtin.c  -fPIC -DPIC -o .libs/lwtin.o
+#15 11.48 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwtin.c -o lwtin.o >/dev/null 2>&1
+#15 11.54 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwout_wkb.lo lwout_wkb.c
+#15 11.54 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_wkb.c  -fPIC -DPIC -o .libs/lwout_wkb.o
+#15 11.79 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_wkb.c -o lwout_wkb.o >/dev/null 2>&1
+#15 12.03 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwin_geojson.lo lwin_geojson.c
+#15 12.03 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_geojson.c  -fPIC -DPIC -o .libs/lwin_geojson.o
+#15 12.14 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_geojson.c -o lwin_geojson.o >/dev/null 2>&1
+#15 12.24 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwin_wkb.lo lwin_wkb.c
+#15 12.25 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_wkb.c  -fPIC -DPIC -o .libs/lwin_wkb.o
+#15 12.36 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_wkb.c -o lwin_wkb.o >/dev/null 2>&1
+#15 12.47 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwin_twkb.lo lwin_twkb.c
+#15 12.47 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_twkb.c  -fPIC -DPIC -o .libs/lwin_twkb.o
+#15 12.58 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_twkb.c -o lwin_twkb.o >/dev/null 2>&1
+#15 12.70 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwiterator.lo lwiterator.c
+#15 12.71 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwiterator.c  -fPIC -DPIC -o .libs/lwiterator.o
+#15 12.83 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwiterator.c -o lwiterator.o >/dev/null 2>&1
+#15 12.95 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeom_median.lo lwgeom_median.c
+#15 12.96 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_median.c  -fPIC -DPIC -o .libs/lwgeom_median.o
+#15 13.07 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_median.c -o lwgeom_median.o >/dev/null 2>&1
+#15 13.18 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwout_wkt.lo lwout_wkt.c
+#15 13.19 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_wkt.c  -fPIC -DPIC -o .libs/lwout_wkt.o
+#15 13.51 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_wkt.c -o lwout_wkt.o >/dev/null 2>&1
+#15 13.83 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwout_twkb.lo lwout_twkb.c
+#15 13.84 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_twkb.c  -fPIC -DPIC -o .libs/lwout_twkb.o
+#15 14.02 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_twkb.c -o lwout_twkb.o >/dev/null 2>&1
+#15 14.21 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwin_wkt_parse.lo lwin_wkt_parse.c
+#15 14.21 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_wkt_parse.c  -fPIC -DPIC -o .libs/lwin_wkt_parse.o
+#15 14.40 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_wkt_parse.c -o lwin_wkt_parse.o >/dev/null 2>&1
+#15 14.59 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwin_wkt_lex.lo lwin_wkt_lex.c
+#15 14.59 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_wkt_lex.c  -fPIC -DPIC -o .libs/lwin_wkt_lex.o
+#15 14.75 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_wkt_lex.c -o lwin_wkt_lex.o >/dev/null 2>&1
+#15 14.92 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwin_wkt.lo lwin_wkt.c
+#15 14.93 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_wkt.c  -fPIC -DPIC -o .libs/lwin_wkt.o
+#15 15.18 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_wkt.c -o lwin_wkt.o >/dev/null 2>&1
+#15 15.45 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwin_encoded_polyline.lo lwin_encoded_polyline.c
+#15 15.45 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_encoded_polyline.c  -fPIC -DPIC -o .libs/lwin_encoded_polyline.o
+#15 15.49 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwin_encoded_polyline.c -o lwin_encoded_polyline.o >/dev/null 2>&1
+#15 15.52 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwutil.lo lwutil.c
+#15 15.52 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwutil.c  -fPIC -DPIC -o .libs/lwutil.o
+#15 15.60 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwutil.c -o lwutil.o >/dev/null 2>&1
+#15 15.68 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwhomogenize.lo lwhomogenize.c
+#15 15.68 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwhomogenize.c  -fPIC -DPIC -o .libs/lwhomogenize.o
+#15 15.81 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwhomogenize.c -o lwhomogenize.o >/dev/null 2>&1
+#15 15.93 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o intervaltree.lo intervaltree.c
+#15 15.94 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c intervaltree.c  -fPIC -DPIC -o .libs/intervaltree.o
+#15 16.04 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c intervaltree.c -o intervaltree.o >/dev/null 2>&1
+#15 16.14 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwalgorithm.lo lwalgorithm.c
+#15 16.15 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwalgorithm.c  -fPIC -DPIC -o .libs/lwalgorithm.o
+#15 16.29 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwalgorithm.c -o lwalgorithm.o >/dev/null 2>&1
+#15 16.43 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwstroke.lo lwstroke.c
+#15 16.44 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwstroke.c  -fPIC -DPIC -o .libs/lwstroke.o
+#15 16.64 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwstroke.c -o lwstroke.o >/dev/null 2>&1
+#15 16.85 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwlinearreferencing.lo lwlinearreferencing.c
+#15 16.86 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwlinearreferencing.c  -fPIC -DPIC -o .libs/lwlinearreferencing.o
+#15 17.21 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwlinearreferencing.c -o lwlinearreferencing.o >/dev/null 2>&1
+#15 17.56 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwprint.lo lwprint.c
+#15 17.56 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwprint.c  -fPIC -DPIC -o .libs/lwprint.o
+#15 17.70 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwprint.c -o lwprint.o >/dev/null 2>&1
+#15 17.84 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o gbox.lo gbox.c
+#15 17.84 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c gbox.c  -fPIC -DPIC -o .libs/gbox.o
+#15 18.03 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c gbox.c -o gbox.o >/dev/null 2>&1
+#15 18.22 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o gserialized.lo gserialized.c
+#15 18.23 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c gserialized.c  -fPIC -DPIC -o .libs/gserialized.o
+#15 18.31 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c gserialized.c -o gserialized.o >/dev/null 2>&1
+#15 18.40 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o gserialized1.lo gserialized1.c
+#15 18.40 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c gserialized1.c  -fPIC -DPIC -o .libs/gserialized1.o
+#15 18.70 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c gserialized1.c -o gserialized1.o >/dev/null 2>&1
+#15 19.00 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o gserialized2.lo gserialized2.c
+#15 19.01 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c gserialized2.c  -fPIC -DPIC -o .libs/gserialized2.o
+#15 19.33 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c gserialized2.c -o gserialized2.o >/dev/null 2>&1
+#15 19.66 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeodetic.lo lwgeodetic.c
+#15 19.66 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeodetic.c  -fPIC -DPIC -o .libs/lwgeodetic.o
+#15 20.46 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeodetic.c -o lwgeodetic.o >/dev/null 2>&1
+#15 21.24 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeodetic_measures.lo lwgeodetic_measures.c
+#15 21.25 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeodetic_measures.c  -fPIC -DPIC -o .libs/lwgeodetic_measures.o
+#15 21.35 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeodetic_measures.c -o lwgeodetic_measures.o >/dev/null 2>&1
+#15 21.45 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeodetic_tree.lo lwgeodetic_tree.c
+#15 21.45 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeodetic_tree.c  -fPIC -DPIC -o .libs/lwgeodetic_tree.o
+#15 21.66 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeodetic_tree.c -o lwgeodetic_tree.o >/dev/null 2>&1
+#15 21.87 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwrandom.lo lwrandom.c
+#15 21.88 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwrandom.c  -fPIC -DPIC -o .libs/lwrandom.o
+#15 21.90 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwrandom.c -o lwrandom.o >/dev/null 2>&1
+#15 21.93 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwtree.lo lwtree.c
+#15 21.94 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwtree.c  -fPIC -DPIC -o .libs/lwtree.o
+#15 22.20 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwtree.c -o lwtree.o >/dev/null 2>&1
+#15 22.47 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwout_gml.lo lwout_gml.c
+#15 22.48 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_gml.c  -fPIC -DPIC -o .libs/lwout_gml.o
+#15 22.93 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_gml.c -o lwout_gml.o >/dev/null 2>&1
+#15 23.40 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwout_kml.lo lwout_kml.c
+#15 23.41 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_kml.c  -fPIC -DPIC -o .libs/lwout_kml.o
+#15 23.51 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_kml.c -o lwout_kml.o >/dev/null 2>&1
+#15 23.61 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwout_geojson.lo lwout_geojson.c
+#15 23.62 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_geojson.c  -fPIC -DPIC -o .libs/lwout_geojson.o
+#15 23.88 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_geojson.c -o lwout_geojson.o >/dev/null 2>&1
+#15 24.14 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwout_svg.lo lwout_svg.c
+#15 24.15 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_svg.c  -fPIC -DPIC -o .libs/lwout_svg.o
+#15 24.47 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_svg.c -o lwout_svg.o >/dev/null 2>&1
+#15 24.81 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwout_x3d.lo lwout_x3d.c
+#15 24.81 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_x3d.c  -fPIC -DPIC -o .libs/lwout_x3d.o
+#15 24.98 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_x3d.c -o lwout_x3d.o >/dev/null 2>&1
+#15 25.15 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwout_encoded_polyline.lo lwout_encoded_polyline.c
+#15 25.16 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_encoded_polyline.c  -fPIC -DPIC -o .libs/lwout_encoded_polyline.o
+#15 25.20 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwout_encoded_polyline.c -o lwout_encoded_polyline.o >/dev/null 2>&1
+#15 25.24 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeom_debug.lo lwgeom_debug.c
+#15 25.25 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_debug.c  -fPIC -DPIC -o .libs/lwgeom_debug.o
+#15 25.30 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_debug.c -o lwgeom_debug.o >/dev/null 2>&1
+#15 25.34 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeom_geos.lo lwgeom_geos.c
+#15 25.35 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_geos.c  -fPIC -DPIC -o .libs/lwgeom_geos.o
+#15 26.06 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_geos.c -o lwgeom_geos.o >/dev/null 2>&1
+#15 26.76 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeom_geos_clean.lo lwgeom_geos_clean.c
+#15 26.77 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_geos_clean.c  -fPIC -DPIC -o .libs/lwgeom_geos_clean.o
+#15 26.84 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_geos_clean.c -o lwgeom_geos_clean.o >/dev/null 2>&1
+#15 26.92 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeom_geos_cluster.lo lwgeom_geos_cluster.c
+#15 26.93 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_geos_cluster.c  -fPIC -DPIC -o .libs/lwgeom_geos_cluster.o
+#15 27.17 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_geos_cluster.c -o lwgeom_geos_cluster.o >/dev/null 2>&1
+#15 27.41 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeom_geos_node.lo lwgeom_geos_node.c
+#15 27.41 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_geos_node.c  -fPIC -DPIC -o .libs/lwgeom_geos_node.o
+#15 27.46 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_geos_node.c -o lwgeom_geos_node.o >/dev/null 2>&1
+#15 27.52 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeom_geos_split.lo lwgeom_geos_split.c
+#15 27.52 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_geos_split.c  -fPIC -DPIC -o .libs/lwgeom_geos_split.o
+#15 27.60 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_geos_split.c -o lwgeom_geos_split.o >/dev/null 2>&1
+#15 27.69 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o topo/lwgeom_topo.lo topo/lwgeom_topo.c
+#15 27.70 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c topo/lwgeom_topo.c  -fPIC -DPIC -o topo/.libs/lwgeom_topo.o
+#15 28.79 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c topo/lwgeom_topo.c -o topo/lwgeom_topo.o >/dev/null 2>&1
+#15 29.92 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o topo/lwgeom_topo_polygonizer.lo topo/lwgeom_topo_polygonizer.c
+#15 29.92 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c topo/lwgeom_topo_polygonizer.c  -fPIC -DPIC -o topo/.libs/lwgeom_topo_polygonizer.o
+#15 30.09 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c topo/lwgeom_topo_polygonizer.c -o topo/lwgeom_topo_polygonizer.o >/dev/null 2>&1
+#15 30.27 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o topo/lwt_edgeend.lo topo/lwt_edgeend.c
+#15 30.27 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c topo/lwt_edgeend.c  -fPIC -DPIC -o topo/.libs/lwt_edgeend.o
+#15 30.30 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c topo/lwt_edgeend.c -o topo/lwt_edgeend.o >/dev/null 2>&1
+#15 30.33 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o topo/lwt_edgeend_star.lo topo/lwt_edgeend_star.c
+#15 30.34 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c topo/lwt_edgeend_star.c  -fPIC -DPIC -o topo/.libs/lwt_edgeend_star.o
+#15 30.40 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c topo/lwt_edgeend_star.c -o topo/lwt_edgeend_star.o >/dev/null 2>&1
+#15 30.45 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o topo/lwt_node_edges.lo topo/lwt_node_edges.c
+#15 30.46 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c topo/lwt_node_edges.c  -fPIC -DPIC -o topo/.libs/lwt_node_edges.o
+#15 30.49 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c topo/lwt_node_edges.c -o topo/lwt_node_edges.o >/dev/null 2>&1
+#15 30.52 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeom_transform.lo lwgeom_transform.c
+#15 30.52 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_transform.c  -fPIC -DPIC -o .libs/lwgeom_transform.o
+#15 30.64 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_transform.c -o lwgeom_transform.o >/dev/null 2>&1
+#15 30.75 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeom_wrapx.lo lwgeom_wrapx.c
+#15 30.76 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_wrapx.c  -fPIC -DPIC -o .libs/lwgeom_wrapx.o
+#15 30.86 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_wrapx.c -o lwgeom_wrapx.o >/dev/null 2>&1
+#15 30.96 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwunionfind.lo lwunionfind.c
+#15 30.96 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwunionfind.c  -fPIC -DPIC -o .libs/lwunionfind.o
+#15 31.01 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwunionfind.c -o lwunionfind.o >/dev/null 2>&1
+#15 31.06 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o effectivearea.lo effectivearea.c
+#15 31.07 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c effectivearea.c  -fPIC -DPIC -o .libs/effectivearea.o
+#15 31.21 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c effectivearea.c -o effectivearea.o >/dev/null 2>&1
+#15 31.36 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwchaikins.lo lwchaikins.c
+#15 31.37 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwchaikins.c  -fPIC -DPIC -o .libs/lwchaikins.o
+#15 31.46 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwchaikins.c -o lwchaikins.o >/dev/null 2>&1
+#15 31.55 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwmval.lo lwmval.c
+#15 31.56 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwmval.c  -fPIC -DPIC -o .libs/lwmval.o
+#15 31.66 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwmval.c -o lwmval.o >/dev/null 2>&1
+#15 31.76 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwkmeans.lo lwkmeans.c
+#15 31.77 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwkmeans.c  -fPIC -DPIC -o .libs/lwkmeans.o
+#15 31.95 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwkmeans.c -o lwkmeans.o >/dev/null 2>&1
+#15 32.14 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o varint.lo varint.c
+#15 32.15 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c varint.c  -fPIC -DPIC -o .libs/varint.o
+#15 32.20 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c varint.c -o varint.o >/dev/null 2>&1
+#15 32.26 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwgeom_remove_irrelevant_points_for_view.lo lwgeom_remove_irrelevant_points_for_view.c
+#15 32.26 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_remove_irrelevant_points_for_view.c  -fPIC -DPIC -o .libs/lwgeom_remove_irrelevant_points_for_view.o
+#15 32.35 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwgeom_remove_irrelevant_points_for_view.c -o lwgeom_remove_irrelevant_points_for_view.o >/dev/null 2>&1
+#15 32.44 /bin/sh ../libtool --mode=compile gcc -I./../deps/ryu/..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -c -o lwspheroid.lo lwspheroid.c
+#15 32.45 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwspheroid.c  -fPIC -DPIC -o .libs/lwspheroid.o
+#15 32.55 libtool: compile:  gcc -I./../deps/ryu/.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -I. -I. -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -c lwspheroid.c -o lwspheroid.o >/dev/null 2>&1
+#15 32.65 make -C ../deps/ryu libryu.la
+#15 32.65 make[2]: Entering directory '/usr/src/postgis/deps/ryu'
+#15 32.65 /bin/sh ../../libtool --mode=compile gcc -I./..   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -DRYU_NO_TRAILING_ZEROS -c -o d2s.lo d2s.c
+#15 32.65 libtool: compile:  gcc -I./.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -DRYU_NO_TRAILING_ZEROS -c d2s.c  -fPIC -DPIC -o .libs/d2s.o
+#15 32.84 libtool: compile:  gcc -I./.. -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -DRYU_NO_TRAILING_ZEROS -c d2s.c -o d2s.o >/dev/null 2>&1
+#15 33.03 /bin/sh ../../libtool --tag=CC --mode=link gcc d2s.lo -static -o libryu.la
+#15 33.04 libtool: link: gcc-ar rs .libs/libryu.a  d2s.o
+#15 33.04 /usr/lib/gcc/x86_64-alpine-linux-musl/15.2.0/../../../../x86_64-alpine-linux-musl/bin/ar: creating .libs/libryu.a
+#15 33.05 libtool: link: ranlib .libs/libryu.a
+#15 33.05 libtool: link: ( cd ".libs" && rm -f "libryu.la" && ln -s "../libryu.la" "libryu.la" )
+#15 33.05 make[2]: Leaving directory '/usr/src/postgis/deps/ryu'
+#15 33.05 /bin/sh ../libtool --tag=CC --mode=link gcc -rpath /usr/local/lib stringbuffer.lo optionlist.lo stringlist.lo bytebuffer.lo measures.lo measures3d.lo ptarray.lo lookup3.lo lwgeom_api.lo lwgeom.lo lwpoint.lo lwline.lo lwpoly.lo lwtriangle.lo lwmpoint.lo lwmline.lo lwmpoly.lo lwboundingcircle.lo lwcollection.lo lwcircstring.lo lwcompound.lo lwcurvepoly.lo lwmcurve.lo lwmsurface.lo lwpsurface.lo lwtin.lo lwout_wkb.lo lwin_geojson.lo lwin_wkb.lo lwin_twkb.lo lwiterator.lo lwgeom_median.lo lwout_wkt.lo lwout_twkb.lo lwin_wkt_parse.lo lwin_wkt_lex.lo lwin_wkt.lo lwin_encoded_polyline.lo lwutil.lo lwhomogenize.lo intervaltree.lo lwalgorithm.lo lwstroke.lo lwlinearreferencing.lo lwprint.lo gbox.lo gserialized.lo gserialized1.lo gserialized2.lo lwgeodetic.lo lwgeodetic_measures.lo lwgeodetic_tree.lo lwrandom.lo lwtree.lo lwout_gml.lo lwout_kml.lo lwout_geojson.lo lwout_svg.lo lwout_x3d.lo lwout_encoded_polyline.lo lwgeom_debug.lo lwgeom_geos.lo lwgeom_geos_clean.lo lwgeom_geos_cluster.lo lwgeom_geos_node.lo lwgeom_geos_split.lo topo/lwgeom_topo.lo topo/lwgeom_topo_polygonizer.lo topo/lwt_edgeend.lo topo/lwt_edgeend_star.lo topo/lwt_node_edges.lo lwgeom_transform.lo lwgeom_wrapx.lo lwunionfind.lo effectivearea.lo lwchaikins.lo lwmval.lo lwkmeans.lo varint.lo lwgeom_remove_irrelevant_points_for_view.lo lwspheroid.lo ../deps/ryu/libryu.la\
+#15 33.05              -release 3.7 -version-info 0:0:0 -lm -lgeos_c -lproj -ljson-c -no-undefined -static -o liblwgeom.la
+#15 33.10 libtool: link: (cd .libs/liblwgeom.lax/libryu.a && gcc-ar x "/usr/src/postgis/liblwgeom/../deps/ryu/.libs/libryu.a")
+#15 33.13 libtool: link: gcc-ar rs .libs/liblwgeom.a  stringbuffer.o optionlist.o stringlist.o bytebuffer.o measures.o measures3d.o ptarray.o lookup3.o lwgeom_api.o lwgeom.o lwpoint.o lwline.o lwpoly.o lwtriangle.o lwmpoint.o lwmline.o lwmpoly.o lwboundingcircle.o lwcollection.o lwcircstring.o lwcompound.o lwcurvepoly.o lwmcurve.o lwmsurface.o lwpsurface.o lwtin.o lwout_wkb.o lwin_geojson.o lwin_wkb.o lwin_twkb.o lwiterator.o lwgeom_median.o lwout_wkt.o lwout_twkb.o lwin_wkt_parse.o lwin_wkt_lex.o lwin_wkt.o lwin_encoded_polyline.o lwutil.o lwhomogenize.o intervaltree.o lwalgorithm.o lwstroke.o lwlinearreferencing.o lwprint.o gbox.o gserialized.o gserialized1.o gserialized2.o lwgeodetic.o lwgeodetic_measures.o lwgeodetic_tree.o lwrandom.o lwtree.o lwout_gml.o lwout_kml.o lwout_geojson.o lwout_svg.o lwout_x3d.o lwout_encoded_polyline.o lwgeom_debug.o lwgeom_geos.o lwgeom_geos_clean.o lwgeom_geos_cluster.o lwgeom_geos_node.o lwgeom_geos_split.o topo/lwgeom_topo.o topo/lwgeom_topo_polygonizer.o topo/lwt_edgeend.o topo/lwt_edgeend_star.o topo/lwt_node_edges.o lwgeom_transform.o lwgeom_wrapx.o lwunionfind.o effectivearea.o lwchaikins.o lwmval.o lwkmeans.o varint.o lwgeom_remove_irrelevant_points_for_view.o lwspheroid.o  .libs/liblwgeom.lax/libryu.a/d2s.o 
+#15 33.13 /usr/lib/gcc/x86_64-alpine-linux-musl/15.2.0/../../../../x86_64-alpine-linux-musl/bin/ar: creating .libs/liblwgeom.a
+#15 33.14 libtool: link: ranlib .libs/liblwgeom.a
+#15 33.14 libtool: link: rm -fr .libs/liblwgeom.lax
+#15 33.15 libtool: link: ( cd ".libs" && rm -f "liblwgeom.la" && ln -s "../liblwgeom.la" "liblwgeom.la" )
+#15 33.15 make[1]: Leaving directory '/usr/src/postgis/liblwgeom'
+#15 33.15 ---- Making all in libpgcommon
+#15 33.15 make[1]: Entering directory '/usr/src/postgis/libpgcommon'
+#15 33.15 gcc -I./../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I/usr/local/include/postgresql/server -I/usr/include/webp  -fPIC -DPIC  -c -o gserialized_gist.o gserialized_gist.c
+#15 33.22 gcc -I./../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I/usr/local/include/postgresql/server -I/usr/include/webp  -fPIC -DPIC  -c -o lwgeom_transform.o lwgeom_transform.c
+#15 33.36 gcc -I./../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I/usr/local/include/postgresql/server -I/usr/include/webp  -fPIC -DPIC  -c -o lwgeom_cache.o lwgeom_cache.c
+#15 33.51 gcc -I./../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I/usr/local/include/postgresql/server -I/usr/include/webp  -fPIC -DPIC  -c -o lwgeom_pg.o lwgeom_pg.c
+#15 33.64 gcc -I./../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I/usr/local/include/postgresql/server -I/usr/include/webp  -fPIC -DPIC  -c -o shared_gserialized.o shared_gserialized.c
+#15 33.68 gcc-ar rs libpgcommon.a gserialized_gist.o lwgeom_transform.o lwgeom_cache.o lwgeom_pg.o shared_gserialized.o
+#15 33.69 /usr/lib/gcc/x86_64-alpine-linux-musl/15.2.0/../../../../x86_64-alpine-linux-musl/bin/ar: creating libpgcommon.a
+#15 33.69 make[1]: Leaving directory '/usr/src/postgis/libpgcommon'
+#15 33.69 ---- Making all in postgis
+#15 33.69 make[1]: Entering directory '/usr/src/postgis/postgis'
+#15 33.69 make -C ../deps/flatgeobuf all
+#15 33.69 make[2]: Entering directory '/usr/src/postgis/deps/flatgeobuf'
+#15 33.69 gcc -std=c++11 -x c++ -I../../liblwgeom -I../../liblwgeom -I./include   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG    -fPIC -DPIC -Dflatbuffers=postgis_flatbuffers -c -o flatgeobuf_c.o flatgeobuf_c.cpp
+#15 34.14 gcc -std=c++11 -x c++ -I../../liblwgeom -I../../liblwgeom -I./include   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG    -fPIC -DPIC -Dflatbuffers=postgis_flatbuffers -c -o geometrywriter.o geometrywriter.cpp
+#15 34.44 gcc -std=c++11 -x c++ -I../../liblwgeom -I../../liblwgeom -I./include   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG    -fPIC -DPIC -Dflatbuffers=postgis_flatbuffers -c -o geometryreader.o geometryreader.cpp
+#15 34.63 gcc -std=c++11 -x c++ -I../../liblwgeom -I../../liblwgeom -I./include   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG    -fPIC -DPIC -Dflatbuffers=postgis_flatbuffers -c -o packedrtree.o packedrtree.cpp
+#15 35.11 gcc-ar rs libflatgeobuf.la flatgeobuf_c.o geometrywriter.o geometryreader.o packedrtree.o
+#15 35.11 /usr/lib/gcc/x86_64-alpine-linux-musl/15.2.0/../../../../x86_64-alpine-linux-musl/bin/ar: creating libflatgeobuf.la
+#15 35.12 make[2]: Leaving directory '/usr/src/postgis/deps/flatgeobuf'
+#15 35.12 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o postgis_module.o postgis_module.c
+#15 35.17 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_accum.o lwgeom_accum.c
+#15 35.28 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_union.o lwgeom_union.c
+#15 35.42 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_spheroid.o lwgeom_spheroid.c
+#15 35.55 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_ogc.o lwgeom_ogc.c
+#15 35.87 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_functions_analytic.o lwgeom_functions_analytic.c
+#15 36.10 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_functions_basic.o lwgeom_functions_basic.c
+#15 37.00 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_inout.o lwgeom_inout.c
+#15 37.19 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_btree.o lwgeom_btree.c
+#15 37.26 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_box.o lwgeom_box.c
+#15 37.45 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_box3d.o lwgeom_box3d.c
+#15 37.71 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_geos.o lwgeom_geos.c
+#15 38.25 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_geos_predicates.o lwgeom_geos_predicates.c
+#15 38.47 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_geos_prepared.o lwgeom_geos_prepared.c
+#15 38.54 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_geos_clean.o lwgeom_geos_clean.c
+#15 38.61 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_geos_relatematch.o lwgeom_geos_relatematch.c
+#15 38.67 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_generate_grid.o lwgeom_generate_grid.c
+#15 38.84 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_export.o lwgeom_export.c
+#15 39.00 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_in_gml.o lwgeom_in_gml.c
+#15 39.40 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_in_kml.o lwgeom_in_kml.c
+#15 39.52 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_in_marc21.o lwgeom_in_marc21.c
+#15 39.61 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_out_marc21.o lwgeom_out_marc21.c
+#15 39.75 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_in_geohash.o lwgeom_in_geohash.c
+#15 39.80 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_in_geojson.o lwgeom_in_geojson.c
+#15 39.85 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_in_encoded_polyline.o lwgeom_in_encoded_polyline.c
+#15 39.89 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_triggers.o lwgeom_triggers.c
+#15 39.97 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_dump.o lwgeom_dump.c
+#15 40.10 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_dumppoints.o lwgeom_dumppoints.c
+#15 40.30 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_functions_lrs.o lwgeom_functions_lrs.c
+#15 40.37 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_functions_temporal.o lwgeom_functions_temporal.c
+#15 40.42 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_rectree.o lwgeom_rectree.c
+#15 40.49 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_itree.o lwgeom_itree.c
+#15 40.57 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_sqlmm.o lwgeom_sqlmm.c
+#15 40.63 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_transform.o lwgeom_transform.c
+#15 40.81 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_window.o lwgeom_window.c
+#15 41.03 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o gserialized_typmod.o gserialized_typmod.c
+#15 41.14 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o gserialized_gist_2d.o gserialized_gist_2d.c
+#15 41.57 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o gserialized_gist_nd.o gserialized_gist_nd.c
+#15 41.96 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o gserialized_supportfn.o gserialized_supportfn.c
+#15 42.05 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o gserialized_spgist_2d.o gserialized_spgist_2d.c
+#15 42.16 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o gserialized_spgist_3d.o gserialized_spgist_3d.c
+#15 42.30 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o gserialized_spgist_nd.o gserialized_spgist_nd.c
+#15 42.47 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o brin_2d.o brin_2d.c
+#15 42.52 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o brin_nd.o brin_nd.c
+#15 42.59 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o brin_common.o brin_common.c
+#15 42.62 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o gserialized_estimate.o gserialized_estimate.c
+#15 43.13 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o geography_inout.o geography_inout.c
+#15 43.28 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o geography_btree.o geography_btree.c
+#15 43.34 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o geography_centroid.o geography_centroid.c
+#15 43.44 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o geography_measurement.o geography_measurement.c
+#15 44.09 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o geography_measurement_trees.o geography_measurement_trees.c
+#15 44.15 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o geometry_inout.o geometry_inout.c
+#15 44.29 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o postgis_libprotobuf.o postgis_libprotobuf.c
+#15 44.33 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o mvt.o mvt.c
+#15 44.38 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_out_mvt.o lwgeom_out_mvt.c
+#15 44.45 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o geobuf.o geobuf.c
+#15 44.50 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_out_geobuf.o lwgeom_out_geobuf.c
+#15 44.57 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_out_geojson.o lwgeom_out_geojson.c
+#15 44.74 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o flatgeobuf.o flatgeobuf.c
+#15 44.93 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_in_flatgeobuf.o lwgeom_in_flatgeobuf.c
+#15 45.05 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_out_flatgeobuf.o lwgeom_out_flatgeobuf.c
+#15 45.12 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_remove_irrelevant_points_for_view.o lwgeom_remove_irrelevant_points_for_view.c
+#15 45.18 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o lwgeom_remove_small_parts.o lwgeom_remove_small_parts.c
+#15 45.26 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o postgis_legacy.o postgis_legacy.c
+#15 45.39 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -shared -o postgis-3.so postgis_module.o lwgeom_accum.o lwgeom_union.o lwgeom_spheroid.o lwgeom_ogc.o lwgeom_functions_analytic.o lwgeom_functions_basic.o lwgeom_inout.o lwgeom_btree.o lwgeom_box.o lwgeom_box3d.o lwgeom_geos.o lwgeom_geos_predicates.o lwgeom_geos_prepared.o lwgeom_geos_clean.o lwgeom_geos_relatematch.o lwgeom_generate_grid.o lwgeom_export.o lwgeom_in_gml.o lwgeom_in_kml.o lwgeom_in_marc21.o lwgeom_out_marc21.o lwgeom_in_geohash.o lwgeom_in_geojson.o lwgeom_in_encoded_polyline.o lwgeom_triggers.o lwgeom_dump.o lwgeom_dumppoints.o lwgeom_functions_lrs.o lwgeom_functions_temporal.o lwgeom_rectree.o lwgeom_itree.o lwgeom_sqlmm.o lwgeom_transform.o lwgeom_window.o gserialized_typmod.o gserialized_gist_2d.o gserialized_gist_nd.o gserialized_supportfn.o gserialized_spgist_2d.o gserialized_spgist_3d.o gserialized_spgist_nd.o brin_2d.o brin_nd.o brin_common.o gserialized_estimate.o geography_inout.o geography_btree.o geography_centroid.o geography_measurement.o geography_measurement_trees.o geometry_inout.o postgis_libprotobuf.o  mvt.o lwgeom_out_mvt.o geobuf.o lwgeom_out_geobuf.o lwgeom_out_geojson.o flatgeobuf.o lwgeom_in_flatgeobuf.o lwgeom_out_flatgeobuf.o lwgeom_remove_irrelevant_points_for_view.o lwgeom_remove_small_parts.o postgis_legacy.o -lm -fvisibility=hidden  ../deps/flatgeobuf/libflatgeobuf.la -lstdc++ ../libpgcommon/libpgcommon.a ../liblwgeom/.libs/liblwgeom.a  -lgeos_c -lproj -ljson-c  -lxml2 -lz -llzma -lm  -Wl,--exclude-libs,ALL  -lm 
+#15 45.47 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I../libpgcommon -I. postgis.sql.in > postgis.sql.tmp
+#15 45.48 grep -v '^#' postgis.sql.tmp | /usr/bin/perl -lpe "s'MODULE_PATHNAME'\$libdir/postgis-3'g;s'@extschema@\.''g" > postgis.sql
+#15 45.48 rm -f postgis.sql.tmp
+#15 45.48 /usr/bin/perl ../utils/create_uninstall.pl postgis.sql 180 > uninstall_postgis.sql
+#15 45.49 /usr/bin/perl ../utils/create_upgrade.pl postgis.sql > postgis_upgrade.sql.in
+#15 45.50 echo "BEGIN;" > postgis_upgrade.sql
+#15 45.50 cat common_before_upgrade.sql postgis_before_upgrade.sql postgis_upgrade.sql.in postgis_after_upgrade.sql common_after_upgrade.sql >> postgis_upgrade.sql
+#15 45.51 echo "COMMIT;" >> postgis_upgrade.sql
+#15 45.51 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I../libpgcommon -I. legacy.sql.in > legacy.sql.tmp
+#15 45.51 grep -v '^#' legacy.sql.tmp | /usr/bin/perl -lpe "s'MODULE_PATHNAME'\$libdir/postgis-3'g;s'@extschema@\.''g" > legacy.sql
+#15 45.51 rm -f legacy.sql.tmp
+#15 45.51 /usr/bin/perl ../utils/create_uninstall.pl legacy.sql 180 > uninstall_legacy.sql
+#15 45.52 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I../libpgcommon -I. legacy_minimal.sql.in > legacy_minimal.sql.tmp
+#15 45.53 grep -v '^#' legacy_minimal.sql.tmp | /usr/bin/perl -lpe "s'MODULE_PATHNAME'\$libdir/postgis-3'g;s'@extschema@\.''g" > legacy_minimal.sql
+#15 45.53 rm -f legacy_minimal.sql.tmp
+#15 45.53 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I../libpgcommon -I. legacy_gist.sql.in > legacy_gist.sql.tmp
+#15 45.53 grep -v '^#' legacy_gist.sql.tmp | /usr/bin/perl -lpe "s'MODULE_PATHNAME'\$libdir/postgis-3'g;s'@extschema@\.''g" > legacy_gist.sql
+#15 45.53 rm -f legacy_gist.sql.tmp
+#15 45.53 make[1]: Leaving directory '/usr/src/postgis/postgis'
+#15 45.53 ---- Making all in regress
+#15 45.53 make[1]: Entering directory '/usr/src/postgis/regress'
+#15 45.54 make[1]: Nothing to be done for 'all'.
+#15 45.54 make[1]: Leaving directory '/usr/src/postgis/regress'
+#15 45.54 ---- Making all in topology
+#15 45.54 make[1]: Entering directory '/usr/src/postgis/topology'
+#15 45.55 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -I../liblwgeom -I../liblwgeom -I../libpgcommon -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I. -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2     -c -o postgis_topology.o postgis_topology.c
+#15 46.31 gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Wendif-labels -Wmissing-format-attribute -Wimplicit-fallthrough=3 -Wcast-function-type -Wshadow=compatible-local -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -Wno-stringop-truncation -O2 -fPIC -fvisibility=hidden -shared -o postgis_topology-3.so postgis_topology.o -L/usr/local/lib    -L/usr/local/lib -Wl,--as-needed -fvisibility=hidden ../libpgcommon/libpgcommon.a ../liblwgeom/.libs/liblwgeom.a  -lgeos_c -lproj -ljson-c  -lxml2 -lz -llzma -lm  -Wl,--exclude-libs,ALL  -lm 
+#15 46.34 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I../postgis -I.. topology.sql.in > topology.sql.tmp
+#15 46.35 grep -v '^#' topology.sql.tmp | \
+#15 46.35 /usr/bin/perl -lpe "s'MODULE_PATHNAME'\$libdir/postgis_topology-3'g" > topology.sql
+#15 46.35 rm -f topology.sql.tmp
+#15 46.36 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I../postgis -I.. topology_before_upgrade.sql.in > topology_before_upgrade.sql.tmp
+#15 46.36 grep -v '^#' topology_before_upgrade.sql.tmp | \
+#15 46.36 /usr/bin/perl -lpe "s'MODULE_PATHNAME'\$libdir/postgis_topology-3'g" > topology_before_upgrade.sql
+#15 46.36 rm -f topology_before_upgrade.sql.tmp
+#15 46.36 /usr/bin/perl ../utils/create_upgrade.pl topology.sql > topology_upgrade.sql.in
+#15 46.37 #/usr/bin/perl -0777 -ne 's/^(CREATE|ALTER) (CAST|OPERATOR|TYPE|TABLE|SCHEMA|DOMAIN|TRIGGER).*?;//msg;print;' topology.sql > topology_upgrade.sql.in
+#15 46.37 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I../postgis -I.. topology_after_upgrade.sql.in > topology_after_upgrade.sql.tmp
+#15 46.38 grep -v '^#' topology_after_upgrade.sql.tmp | \
+#15 46.38 /usr/bin/perl -lpe "s'MODULE_PATHNAME'\$libdir/postgis_topology-3'g" > topology_after_upgrade.sql
+#15 46.38 rm -f topology_after_upgrade.sql.tmp
+#15 46.38 echo "BEGIN;" > topology_upgrade.sql
+#15 46.38 cat ../postgis/common_before_upgrade.sql topology_before_upgrade.sql topology_upgrade.sql.in topology_after_upgrade.sql ../postgis/common_after_upgrade.sql >> topology_upgrade.sql
+#15 46.38 echo "COMMIT;" >> topology_upgrade.sql
+#15 46.38 /usr/bin/perl ../utils/create_uninstall.pl topology.sql 180 > uninstall_topology.sql
+#15 46.39 make[1]: Leaving directory '/usr/src/postgis/topology'
+#15 46.39 ---- Making all in doc
+#15 46.40 make[1]: Entering directory '/usr/src/postgis/doc'
+#15 46.40 tag=tag_address_standardizer_required; \
+#15 46.40 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o address_standardizer_required.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.40 test -s address_standardizer_required.tag # ensure something was extracted
+#15 46.40 tag=tag_curve_support; \
+#15 46.40 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o curve_support.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.40 test -s curve_support.tag # ensure something was extracted
+#15 46.40 tag=tag_geography_transform; \
+#15 46.40 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o geography_transform.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.40 test -s geography_transform.tag # ensure something was extracted
+#15 46.40 tag=tag_index_aware; \
+#15 46.40 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o index_aware.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.40 test -s index_aware.tag # ensure something was extracted
+#15 46.40 tag=tag_M_support; \
+#15 46.40 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o M_support.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.40 test -s M_support.tag # ensure something was extracted
+#15 46.40 tag=tag_P_support; \
+#15 46.40 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o P_support.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.40 test -s P_support.tag # ensure something was extracted
+#15 46.40 tag=tag_sfcgal_enhanced; \
+#15 46.40 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o sfcgal_enhanced.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.40 test -s sfcgal_enhanced.tag # ensure something was extracted
+#15 46.40 tag=tag_sfcgal_required; \
+#15 46.40 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o sfcgal_required.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.40 test -s sfcgal_required.tag # ensure something was extracted
+#15 46.40 tag=tag_sfs_compliant; \
+#15 46.40 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o sfs_compliant.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.40 test -s sfs_compliant.tag # ensure something was extracted
+#15 46.40 tag=tag_sqlmm_compliant; \
+#15 46.40 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o sqlmm_compliant.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.40 test -s sqlmm_compliant.tag # ensure something was extracted
+#15 46.41 tag=tag_T_support; \
+#15 46.41 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o T_support.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.41 test -s T_support.tag # ensure something was extracted
+#15 46.41 tag=tag_Z_support; \
+#15 46.41 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o Z_support.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.41 test -s Z_support.tag # ensure something was extracted
+#15 46.41 tag=tag_overlay_gridsize_arg; \
+#15 46.41 /usr/bin/xsltproc --stringparam xpath "/config/tags/para[@role='$tag']/node()" -o overlay_gridsize_arg.tag xsl/node_by_xpath.xsl xsl-config.xml
+#15 46.41 test -s overlay_gridsize_arg.tag # ensure something was extracted
+#15 46.41 grep -v '\&postgis_special;' postgis.xml > postgis-nospecial.xml.in
+#15 46.41 /usr/bin/xmllint --path ".:/usr/src/postgis/doc" --noent -o postgis-nospecial.xml postgis-nospecial.xml.in
+#15 46.47 /usr/bin/xsltproc --novalid --path ".:/usr/src/postgis/doc" -o list_3d_functions.xsl.xml xsl/list_3d_functions.xml.xsl postgis-nospecial.xml
+#15 46.50 /usr/bin/xsltproc --novalid --path ".:/usr/src/postgis/doc" -o list_aggregates.xsl.xml xsl/list_aggregates.xml.xsl postgis-nospecial.xml
+#15 46.54 /usr/bin/xsltproc --novalid --path ".:/usr/src/postgis/doc" -o list_box_functions.xsl.xml xsl/list_box_functions.xml.xsl postgis-nospecial.xml
+#15 46.57 /usr/bin/xsltproc --novalid --path ".:/usr/src/postgis/doc" -o list_curved_geometry_functions.xsl.xml xsl/list_curved_geometry_functions.xml.xsl postgis-nospecial.xml
+#15 46.61 /usr/bin/xsltproc --novalid --path ".:/usr/src/postgis/doc" -o list_dump_functions.xsl.xml xsl/list_dump_functions.xml.xsl postgis-nospecial.xml
+#15 46.64 /usr/bin/xsltproc --novalid --path ".:/usr/src/postgis/doc" -o list_geography_functions.xsl.xml xsl/list_geography_functions.xml.xsl postgis-nospecial.xml
+#15 46.67 /usr/bin/xsltproc --novalid --path ".:/usr/src/postgis/doc" -o list_new_functions.xsl.xml xsl/list_new_functions.xml.xsl postgis-nospecial.xml
+#15 47.18 /usr/bin/xsltproc --novalid --path ".:/usr/src/postgis/doc" -o list_raster_functions.xsl.xml xsl/list_raster_functions.xml.xsl postgis-nospecial.xml
+#15 47.22 /usr/bin/xsltproc --novalid --path ".:/usr/src/postgis/doc" -o list_sqlmm_functions.xsl.xml xsl/list_sqlmm_functions.xml.xsl postgis-nospecial.xml
+#15 47.25 /usr/bin/xsltproc --novalid --path ".:/usr/src/postgis/doc" -o list_window_functions.xsl.xml xsl/list_window_functions.xml.xsl postgis-nospecial.xml
+#15 47.29 /usr/bin/xsltproc --novalid --path ".:/usr/src/postgis/doc" -o table_body_function_support_matrix.xsl.xml xsl/table_body_function_support_matrix.xml.xsl postgis-nospecial.xml
+#15 47.41 /usr/bin/xsltproc --novalid --path ".:/usr/src/postgis/doc" -o list_polyhedral_functions.xsl.xml xsl/list_polyhedral_functions.xml.xsl postgis-nospecial.xml
+#15 47.45 /usr/bin/perl -lpe "s'@@LAST_RELEASE_VERSION@@'3.7.0dev'g;s'@@POSTGIS_DOWNLOAD_URL@@'https://postgis.net/stuff'g;" postgis.xml > postgis-out.xml.in
+#15 47.45 /usr/bin/xmllint --path ".:/usr/src/postgis/doc" --noent -o postgis-out.xml postgis-out.xml.in
+#15 47.53 /usr/bin/xsltproc --novalid --nonet --path ".:/usr/src/postgis/doc" -o postgis_comments.sql xsl/postgis_comments.sql.xsl postgis-out.xml
+#15 47.56 /usr/bin/xsltproc --novalid --nonet --path ".:/usr/src/postgis/doc" -o raster_comments.sql xsl/raster_comments.sql.xsl postgis-out.xml
+#15 47.60 /usr/bin/xsltproc --novalid --nonet --path ".:/usr/src/postgis/doc" -o sfcgal_comments.sql xsl/sfcgal_comments.sql.xsl postgis-out.xml
+#15 47.64 /usr/bin/xsltproc --novalid --nonet --path ".:/usr/src/postgis/doc" -o tiger_geocoder_comments.sql xsl/tiger_geocoder_comments.sql.xsl postgis-out.xml
+#15 47.67 /usr/bin/xsltproc --novalid --nonet --path ".:/usr/src/postgis/doc" -o topology_comments.sql xsl/topology_comments.sql.xsl postgis-out.xml
+#15 47.70 make[1]: Leaving directory '/usr/src/postgis/doc'
+#15 47.70 ---- Making all in loader
+#15 47.70 make[1]: Entering directory '/usr/src/postgis/loader'
+#15 47.70 gcc -I../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -I/usr/include/webp     -c -o shpopen.o shpopen.c
+#15 48.53 gcc -I../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -I/usr/include/webp     -c -o dbfopen.o dbfopen.c
+#15 48.88 gcc -I../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -I/usr/include/webp     -c -o getopt.o getopt.c
+#15 48.91 gcc -I../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -I/usr/include/webp     -c -o shpcommon.o shpcommon.c
+#15 48.97 gcc -I../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -I/usr/include/webp     -c -o safileio.o safileio.c
+#15 49.00 gcc  -I../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -I/usr/include/webp   -c shp2pgsql-core.c
+#15 49.26 gcc -I../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -I/usr/include/webp     -c -o shp2pgsql-cli.o shp2pgsql-cli.c
+#15 49.32 /bin/sh ../libtool --mode=link \
+#15 49.32   gcc -I../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -I/usr/include/webp   shpopen.o dbfopen.o getopt.o shpcommon.o safileio.o shp2pgsql-core.o shp2pgsql-cli.o ../liblwgeom/liblwgeom.la -o shp2pgsql -lm -lproj -lgeos_c ../liblwgeom/liblwgeom.la -lintl -lc
+#15 49.33 libtool: link: gcc -I../liblwgeom -I../liblwgeom -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -I/usr/include/webp shpopen.o dbfopen.o getopt.o shpcommon.o safileio.o shp2pgsql-core.o shp2pgsql-cli.o -o shp2pgsql  ../liblwgeom/.libs/liblwgeom.a -lm -lgeos_c -lproj -ljson-c -lintl -lc
+#15 49.38 gcc  -I../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -I/usr/include/webp   -I/usr/local/include -c pgsql2shp-core.c
+#15 49.73 gcc  -I../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -I/usr/include/webp   -I/usr/local/include -c pgsql2shp-cli.c
+#15 49.77 /bin/sh ../libtool --mode=link \
+#15 49.77   gcc -I../liblwgeom -I../liblwgeom   -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG  -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2  -fPIC -DPIC -I/usr/include/webp   shpopen.o dbfopen.o getopt.o shpcommon.o safileio.o pgsql2shp-core.o pgsql2shp-cli.o ../liblwgeom/liblwgeom.la -lm -lproj -lgeos_c ../liblwgeom/liblwgeom.la -lc -L/usr/local/lib -lpq -lintl -o pgsql2shp
+#15 49.78 libtool: link: gcc -I../liblwgeom -I../liblwgeom -I/usr/include/webp -I/usr/include/libxml2 -I/usr/include/json-c -DNDEBUG -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -fPIC -DPIC -I/usr/include/webp shpopen.o dbfopen.o getopt.o shpcommon.o safileio.o pgsql2shp-core.o pgsql2shp-cli.o -o pgsql2shp  ../liblwgeom/.libs/liblwgeom.a -lm -lgeos_c -lproj -ljson-c -lc -L/usr/local/lib -lpq -lintl
+#15 49.84 cp postgis.pl postgis; chmod +x postgis
+#15 49.84 make[1]: Leaving directory '/usr/src/postgis/loader'
+#15 49.84 ---- Making all in utils
+#15 49.84 make[1]: Entering directory '/usr/src/postgis/utils'
+#15 49.84 sed -e '1,/^__END__/d' postgis_restore.pl.in \
+#15 49.84 	| sort -u \
+#15 49.84 	> postgis_restore_data.hardcoded
+#15 49.84 make -C ../sfcgal uninstall_sfcgal.sql
+#15 49.84 make[2]: Entering directory '/usr/src/postgis/sfcgal'
+#15 49.85 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I../postgis sfcgal.sql.in > sfcgal.sql.tmp
+#15 49.85 grep -v '^#' sfcgal.sql.tmp | \
+#15 49.85 /usr/bin/perl -lpe "s'MODULE_PATHNAME'\$libdir/postgis_sfcgal-3'g;s'@extschema@\.''g" > sfcgal.sql
+#15 49.85 rm -f sfcgal.sql.tmp
+#15 49.85 /usr/bin/perl ../utils/create_uninstall.pl sfcgal.sql 180 > uninstall_sfcgal.sql
+#15 49.86 make[2]: Leaving directory '/usr/src/postgis/sfcgal'
+#15 49.86 make -C ../raster/rt_pg rtpostgis_upgrade.sql
+#15 49.86 make[2]: Entering directory '/usr/src/postgis/raster/rt_pg'
+#15 49.87 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I../../postgis/ rtpostgis_upgrade_cleanup.sql.in > rtpostgis_upgrade_cleanup.sql.tmp
+#15 49.87 grep -v '^#' rtpostgis_upgrade_cleanup.sql.tmp | \
+#15 49.87 /usr/bin/perl -lpe "s'MODULE_PATHNAME'\$libdir/postgis_raster-3'g;s'@extschema@\.''g" > rtpostgis_upgrade_cleanup.sql
+#15 49.87 rm -f rtpostgis_upgrade_cleanup.sql.tmp
+#15 49.87 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I../../postgis/ rtpostgis.sql.in > rtpostgis.sql.tmp
+#15 49.88 grep -v '^#' rtpostgis.sql.tmp | \
+#15 49.88 /usr/bin/perl -lpe "s'MODULE_PATHNAME'\$libdir/postgis_raster-3'g;s'@extschema@\.''g" > rtpostgis.sql
+#15 49.88 rm -f rtpostgis.sql.tmp
+#15 49.88 /usr/bin/perl ../../utils/create_upgrade.pl rtpostgis.sql > rtpostgis_upgrade.sql.in
+#15 49.89 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I../../postgis/ rtpostgis_drop.sql.in > rtpostgis_drop.sql.tmp
+#15 49.90 grep -v '^#' rtpostgis_drop.sql.tmp | \
+#15 49.90 /usr/bin/perl -lpe "s'MODULE_PATHNAME'\$libdir/postgis_raster-3'g;s'@extschema@\.''g" > rtpostgis_drop.sql
+#15 49.90 rm -f rtpostgis_drop.sql.tmp
+#15 49.90 echo 'BEGIN;' > rtpostgis_upgrade.sql
+#15 49.90 cat ../../postgis/common_before_upgrade.sql rtpostgis_upgrade_cleanup.sql rtpostgis_upgrade.sql.in rtpostgis_drop.sql ../../postgis/common_after_upgrade.sql | sed -e 's/^BEGIN;$//' -e 's/^COMMIT;$//' >> rtpostgis_upgrade.sql
+#15 49.91 echo 'COMMIT;' >> rtpostgis_upgrade.sql
+#15 49.91 make[2]: Leaving directory '/usr/src/postgis/raster/rt_pg'
+#15 49.91 make -C ../raster/rt_pg uninstall_rtpostgis.sql
+#15 49.91 make[2]: Entering directory '/usr/src/postgis/raster/rt_pg'
+#15 49.91 /usr/bin/perl ../../utils/create_uninstall.pl rtpostgis.sql 180 > uninstall_rtpostgis.sql
+#15 49.93 make[2]: Leaving directory '/usr/src/postgis/raster/rt_pg'
+#15 49.93 /usr/bin/perl ../utils/create_skip_signatures.pl ../raster/rt_pg/rtpostgis_upgrade_cleanup.sql.in ../raster/rt_pg/rtpostgis_drop.sql.in ../topology/topology_after_upgrade.sql.in ../topology/topology_before_upgrade.sql.in ../postgis/uninstall_postgis.sql ../postgis/uninstall_legacy.sql ../postgis/postgis_upgrade.sql ../sfcgal/uninstall_sfcgal.sql ../raster/rt_pg/rtpostgis_upgrade.sql ../raster/rt_pg/uninstall_rtpostgis.sql ../topology/topology_upgrade.sql ../topology/uninstall_topology.sql \
+#15 49.93 	| sort \
+#15 49.93 	> postgis_restore_data.generated
+#15 49.95 cat postgis_restore.pl.in \
+#15 49.95 	| sed '/^__END__/q' \
+#15 49.95 	| sed 's,@SRID_MAXIMUM@,999999,g;s,@SRID_USER_MAXIMUM@,998999,' \
+#15 49.95 	> postgis_restore.pl
+#15 49.96 cat postgis_restore_data.hardcoded postgis_restore_data.generated \
+#15 49.96 	| sort -u >> postgis_restore.pl
+#15 49.96 chmod +x postgis_restore.pl
+#15 49.96 make[1]: Leaving directory '/usr/src/postgis/utils'
+#15 49.96 ---- Making all in extensions
+#15 49.96 make[1]: Entering directory '/usr/src/postgis/extensions'
+#15 49.96 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I../postgis -I.. postgis_extension_helper.sql.in > postgis_extension_helper.sql.tmp
+#15 49.96 grep -v '^#' postgis_extension_helper.sql.tmp > postgis_extension_helper.sql;
+#15 49.96 rm -f postgis_extension_helper.sql.tmp
+#15 49.97 for DIR in postgis postgis_tiger_geocoder postgis_topology; do \
+#15 49.97 	echo "---- Making all in ${DIR}"; \
+#15 49.97 	make -C "${DIR}" all || exit 1; \
+#15 49.97 done
+#15 49.97 ---- Making all in postgis
+#15 49.97 make[2]: Entering directory '/usr/src/postgis/extensions/postgis'
+#15 49.97 mkdir -p sql
+#15 49.97 /usr/bin/cpp -traditional-cpp -w -P -Upixel -Ubool -I./../../postgis ../../postgis/postgis.sql.in > sql/postgis_for_extension.sql.tmp
+#15 49.98 grep -v '^#' sql/postgis_for_extension.sql.tmp | \
+#15 49.98 /usr/bin/perl -lpe \
+#15 49.98 	"s'MODULE_PATHNAME'\$libdir/postgis-3'g" \
+#15 49.98 	| /usr/bin/perl -pe 's/BEGIN\;//g ; s/COMMIT\;//g' > sql/postgis_for_extension.sql
+#15 49.98 rm -f sql/postgis_for_extension.sql.tmp
+#15 49.98 /usr/bin/perl ../../utils/create_spatial_ref_sys_config_dump.pl ../../spatial_ref_sys.sql > sql/spatial_ref_sys_config_dump.sql
+#15 50.00 /usr/bin/perl -pe 's/BEGIN\;//g ; s/COMMIT\;//g' ../../spatial_ref_sys.sql > sql/spatial_ref_sys.sql
+#15 50.01 printf '\\echo Use "CREATE EXTENSION postgis" to load this file. \\quit\n' > sql/postgis--3.7.0dev.sql
+#15 50.01 cat sql/postgis_for_extension.sql sql/spatial_ref_sys_config_dump.sql sql/spatial_ref_sys.sql >> sql/postgis--3.7.0dev.sql
+#15 50.01 sed '/UNPACKAGE_CODE/q' ./unpackage_raster_if_needed.sql > sql/raster_unpackage.sql
+#15 50.01 cat ../../raster/rt_pg/rtpostgis_upgrade_cleanup.sql ../../raster/rt_pg/rtpostgis_drop.sql ../../raster/rt_pg/uninstall_rtpostgis.sql Makefile ../../utils/create_extension_unpackage.pl unpackage_raster_if_needed.sql \
+#15 50.01 	| /usr/bin/perl ../../utils/create_extension_unpackage.pl postgis >> sql/raster_unpackage.sql
+#15 50.02 sed -ne '/UNPACKAGE_CODE/{s///; :a' -e 'n;p;ba' -e '}' \
+#15 50.02 	./unpackage_raster_if_needed.sql  >> sql/raster_unpackage.sql
+#15 50.02 /usr/bin/perl ../../utils/create_upgrade.pl sql/postgis_for_extension.sql > sql/postgis_upgrade_for_extension.sql.in
+#15 50.03 #strip BEGIN/COMMIT since these are not allowed in extensions
+#15 50.03 # WARNING: we should make sure these are not internal to function bodies
+#15 50.03 cat ../../postgis/common_before_upgrade.sql ../../postgis/postgis_before_upgrade.sql sql/postgis_upgrade_for_extension.sql.in ../../postgis/postgis_after_upgrade.sql ../../postgis/common_after_upgrade.sql | /usr/bin/perl -pe 's/BEGIN\;//g ; s/COMMIT\;//g' > sql/postgis_upgrade_for_extension.sql
+#15 50.03 /usr/bin/perl -pe "s/BEGIN\;//g ; s/COMMIT\;//g; s/^(DROP .*)\;/SELECT postgis_extension_drop_if_exists('postgis', '\1');\n\1\;/" sql/postgis_upgrade_for_extension.sql > sql/postgis_upgrade.sql
+#15 50.03 printf '\\echo Use "CREATE EXTENSION postgis" to load this file. \\quit\n' > sql/postgis--ANY--3.7.0dev.sql
+#15 50.03 cat ../postgis_extension_helper.sql sql/raster_unpackage.sql sql/postgis_upgrade.sql sql/spatial_ref_sys.sql sql/spatial_ref_sys_config_dump.sql ../postgis_extension_helper_uninstall.sql >> sql/postgis--ANY--3.7.0dev.sql
+#15 50.04 /usr/bin/perl ../../utils/create_unpackaged.pl postgis < sql/postgis--3.7.0dev.sql > sql/postgis--unpackaged--3.7.0dev.sql
+#15 50.06 # Upgrade after packaging
+#15 50.06 cat sql/postgis--ANY--3.7.0dev.sql >> sql/postgis--unpackaged--3.7.0dev.sql
+#15 50.06 echo '-- Just tag extension postgis version as "ANY"' > sql/postgis--TEMPLATED--TO--ANY.sql
+#15 50.06 echo '-- Installed by postgis 3.7.0dev' >> sql/postgis--TEMPLATED--TO--ANY.sql
+#15 50.06 echo '-- Built on 2026-02-10 21:23:39' >> sql/postgis--TEMPLATED--TO--ANY.sql
+#15 50.06 cat postgis.control.in \
+#15 50.06 	| sed -e 's|@EXTVERSION@|3.7.0dev|g' \
+#15 50.06 	| sed -e 's|@EXTENSION@|postgis|g' \
+#15 50.06 	| sed -e 's|@MODULEPATH@|$libdir/postgis-3|g' \
+#15 50.06 	> postgis.control
+#15 50.06 echo "-- Nothing to do here" > sql/postgis--unpackaged.sql
+#15 50.06 make[2]: Leaving directory '/usr/src/postgis/extensions/postgis'
+#15 50.06 ---- Making all in postgis_tiger_geocoder
+#15 50.06 make[2]: Entering directory '/usr/src/postgis/extensions/postgis_tiger_geocoder'
+#15 50.07 mkdir -p expected
+#15 50.07 mkdir -p sql
+#15 50.07 cp sql_bits/add_search_path.sql.in sql/add_search_path.sql
+#15 50.07 cat sql_bits/norm_addy_create.sql.in ../../extras/tiger_geocoder/utility/set_search_path.sql ../../extras/tiger_geocoder/geocode_settings.sql ../../extras/tiger_geocoder/tables/lookup_tables_2011.sql ../../extras/tiger_geocoder/tiger_loader_2025.sql ../../extras/tiger_geocoder/utility/utmzone.sql ../../extras/tiger_geocoder/utility/cull_null.sql ../../extras/tiger_geocoder/utility/nullable_levenshtein.sql ../../extras/tiger_geocoder/utility/levenshtein_ignore_case.sql ../../extras/tiger_geocoder/normalize/end_soundex.sql ../../extras/tiger_geocoder/normalize/count_words.sql ../../extras/tiger_geocoder/normalize/state_extract.sql ../../extras/tiger_geocoder/normalize/get_last_words.sql ../../extras/tiger_geocoder/normalize/location_extract_countysub_exact.sql ../../extras/tiger_geocoder/normalize/location_extract_countysub_fuzzy.sql ../../extras/tiger_geocoder/normalize/location_extract_place_exact.sql ../../extras/tiger_geocoder/normalize/location_extract_place_fuzzy.sql ../../extras/tiger_geocoder/normalize/location_extract.sql ../../extras/tiger_geocoder/normalize/normalize_address.sql ../../extras/tiger_geocoder/normalize/pprint_addy.sql ../../extras/tiger_geocoder/pagc_normalize/pagc_tables.sql ../../extras/tiger_geocoder/pagc_normalize/pagc_normalize_address.sql ../../extras/tiger_geocoder/geocode/other_helper_functions.sql ../../extras/tiger_geocoder/geocode/rate_attributes.sql ../../extras/tiger_geocoder/geocode/includes_address.sql ../../extras/tiger_geocoder/geocode/interpolate_from_address.sql ../../extras/tiger_geocoder/geocode/geocode_address.sql ../../extras/tiger_geocoder/geocode/geocode_location.sql ../../extras/tiger_geocoder/geocode/geocode_intersection.sql ../../extras/tiger_geocoder/geocode/geocode.sql ../../extras/tiger_geocoder/geocode/reverse_geocode.sql ../../extras/tiger_geocoder/geocode/census_tracts_functions.sql ../../extras/tiger_geocoder/topology/tiger_topology_loader.sql ../postgis_extension_helper.sql sql/add_search_path.sql > sql/tiger_geocoder.sql.in
+#15 50.08 echo "SELECT postgis_extension_drop_if_exists('postgis_tiger_geocoder', 'DROP SCHEMA tiger_data');" >> sql/tiger_geocoder.sql.in
+#15 50.08 cat ./../postgis_extension_helper_uninstall.sql  >> sql/tiger_geocoder.sql.in
+#15 50.08 sed -e 's/BEGIN;//g' -e 's/COMMIT;//g' -e '/^CREATE SCHEMA/d;'  sql/tiger_geocoder.sql.in > sql/tiger_geocoder.sql
+#15 50.10 /usr/bin/perl -pe 's/BEGIN\;//g ; s/COMMIT\;//g' sql/tiger_geocoder.sql.in > sql/tiger_geocoder.sql
+#15 50.11 cat sql/tiger_geocoder.sql sql_bits/mark_editable_objects.sql.in > sql/postgis_tiger_geocoder_pre.sql
+#15 50.11 cat sql/postgis_tiger_geocoder_pre.sql \
+#15 50.11 	| /usr/bin/perl ../../utils/create_or_replace_to_create.pl sql/postgis_tiger_geocoder_pre.sql \
+#15 50.11 	> sql/postgis_tiger_geocoder.sql
+#15 50.11 cp sql/postgis_tiger_geocoder.sql sql/postgis_tiger_geocoder--3.7.0dev.sql
+#15 50.11 cp sql_bits/tiger_geocoder--unpackaged.sql.in sql/postgis_tiger_geocoder--unpackaged--3.7.0dev.sql
+#15 50.12 cat ../../extras/tiger_geocoder/utility/set_search_path.sql sql_bits/upgrade_before.sql.in ../../extras/tiger_geocoder/geocode_settings.sql ../../extras/tiger_geocoder/tiger_loader_2025.sql ../../extras/tiger_geocoder/utility/utmzone.sql ../../extras/tiger_geocoder/utility/cull_null.sql ../../extras/tiger_geocoder/utility/nullable_levenshtein.sql ../../extras/tiger_geocoder/utility/levenshtein_ignore_case.sql ../../extras/tiger_geocoder/normalize/end_soundex.sql ../../extras/tiger_geocoder/normalize/count_words.sql ../../extras/tiger_geocoder/normalize/state_extract.sql ../../extras/tiger_geocoder/normalize/get_last_words.sql ../../extras/tiger_geocoder/normalize/location_extract_countysub_exact.sql ../../extras/tiger_geocoder/normalize/location_extract_countysub_fuzzy.sql ../../extras/tiger_geocoder/normalize/location_extract_place_exact.sql ../../extras/tiger_geocoder/normalize/location_extract_place_fuzzy.sql ../../extras/tiger_geocoder/normalize/location_extract.sql ../../extras/tiger_geocoder/normalize/normalize_address.sql ../../extras/tiger_geocoder/normalize/pprint_addy.sql ../../extras/tiger_geocoder/pagc_normalize/pagc_tables.sql ../../extras/tiger_geocoder/pagc_normalize/pagc_normalize_address.sql ../../extras/tiger_geocoder/geocode/other_helper_functions.sql ../../extras/tiger_geocoder/geocode/rate_attributes.sql ../../extras/tiger_geocoder/geocode/includes_address.sql ../../extras/tiger_geocoder/geocode/interpolate_from_address.sql ../../extras/tiger_geocoder/geocode/geocode_address.sql ../../extras/tiger_geocoder/geocode/geocode_location.sql ../../extras/tiger_geocoder/geocode/geocode_intersection.sql ../../extras/tiger_geocoder/geocode/geocode.sql ../../extras/tiger_geocoder/geocode/reverse_geocode.sql ../../extras/tiger_geocoder/geocode/census_tracts_functions.sql > sql/tiger_geocoder_minor.sql.in
+#15 50.12 /usr/bin/perl -pe 's/BEGIN\;//g ; s/COMMIT\;//g' sql/tiger_geocoder_minor.sql.in > sql/tiger_geocoder_upgrade_minor.sql
+#15 50.12 cat ../postgis_extension_helper.sql sql/tiger_geocoder_upgrade_minor.sql sql_bits/mark_editable_objects.sql.in > sql/postgis_tiger_geocoder--ANY--3.7.0dev.sql
+#15 50.12 echo "SELECT postgis_extension_drop_if_exists('postgis_tiger_geocoder', 'DROP SCHEMA tiger_data');" >> sql/postgis_tiger_geocoder--ANY--3.7.0dev.sql
+#15 50.12 cat ./../postgis_extension_helper_uninstall.sql  >> sql/postgis_tiger_geocoder--ANY--3.7.0dev.sql
+#15 50.12 cat sql_bits/test_tuples_only_unaligned.sql.in ../../extras/tiger_geocoder/regress/normalize_address_regress.sql > sql/test-normalize_address.sql
+#15 50.12 cat sql_bits/test_tuples_only_unaligned.sql.in ../../extras/tiger_geocoder/regress/pagc_normalize_address_regress.sql > sql/test-pagc_normalize_address.sql
+#15 50.12 cat sql_bits/test_tuples_only_unaligned.sql.in ../../extras/tiger_geocoder/regress/normalize_address_regress > expected/test-normalize_address.out
+#15 50.12 cat sql_bits/test_tuples_only_unaligned.sql.in ../../extras/tiger_geocoder/regress/pagc_normalize_address_regress > expected/test-pagc_normalize_address.out
+#15 50.12 echo 'ALTER EXTENSION postgis_tiger_geocoder UPDATE TO "ANY"; ALTER EXTENSION postgis_tiger_geocoder UPDATE TO "3.7.0dev"' > sql/test-upgrade.sql
+#15 50.12 cp sql/test-upgrade.sql expected/test-upgrade.out
+#15 50.13 echo '-- Just tag extension postgis_tiger_geocoder version as "ANY"' > sql/postgis_tiger_geocoder--TEMPLATED--TO--ANY.sql
+#15 50.13 echo '-- Installed by postgis_tiger_geocoder 3.7.0dev' >> sql/postgis_tiger_geocoder--TEMPLATED--TO--ANY.sql
+#15 50.13 echo '-- Built on 2026-02-10 21:23:39' >> sql/postgis_tiger_geocoder--TEMPLATED--TO--ANY.sql
+#15 50.13 /usr/bin/perl -lpe "s'@EXTVERSION@'3.7.0dev'g" \
+#15 50.13 	  < "postgis_tiger_geocoder.control.in" > "postgis_tiger_geocoder.control"
+#15 50.13 make[2]: Leaving directory '/usr/src/postgis/extensions/postgis_tiger_geocoder'
+#15 50.13 ---- Making all in postgis_topology
+#15 50.13 make[2]: Entering directory '/usr/src/postgis/extensions/postgis_topology'
+#15 50.13 mkdir -p sql
+#15 50.13 sed -e 's/BEGIN;//g' -e 's/COMMIT;//g' -e '/^CREATE SCHEMA/d;'  ../../topology/topology.sql > sql/topology.sql
+#15 50.15 cat extlock.sql sql/topology.sql sql_bits/mark_editable_objects.sql.in > sql/postgis_topology--3.7.0dev.sql
+#15 50.15 sed -e 's/BEGIN;//g' -e 's/COMMIT;//g' -e '/^CREATE SCHEMA/d;'  ../../topology/topology_upgrade.sql > sql/topology_upgrade.sql
+#15 50.16 cat ../../topology/topology.sql | /usr/bin/perl ../../utils/create_unpackaged.pl postgis_topology > sql/postgis_topology--unpackaged--3.7.0dev.sql
+#15 50.17 # Upgrade after packaging (TODO: use ANY--TARGET path?)
+#15 50.17 cat sql/topology_upgrade.sql >> sql/postgis_topology--unpackaged--3.7.0dev.sql
+#15 50.17 cat extlock.sql ../postgis_extension_helper.sql sql/topology_upgrade.sql sql_bits/mark_editable_objects.sql.in ../postgis_extension_helper_uninstall.sql > sql/postgis_topology--ANY--3.7.0dev.sql
+#15 50.17 echo '-- Just tag extension postgis_topology version as "ANY"' > sql/postgis_topology--TEMPLATED--TO--ANY.sql
+#15 50.18 echo '-- Installed by postgis_topology 3.7.0dev' >> sql/postgis_topology--TEMPLATED--TO--ANY.sql
+#15 50.18 echo '-- Built on 2026-02-10 21:23:39' >> sql/postgis_topology--TEMPLATED--TO--ANY.sql
+#15 50.18 cat postgis_topology.control.in \
+#15 50.18 	| sed -e 's|@EXTVERSION@|3.7.0dev|g' \
+#15 50.18 	> postgis_topology.control
+#15 50.18 echo "-- Nothing to do here" > sql/postgis_topology--unpackaged.sql
+#15 50.18 make[2]: Leaving directory '/usr/src/postgis/extensions/postgis_topology'
+#15 50.18 make[1]: Leaving directory '/usr/src/postgis/extensions'
+#15 50.18 PostGIS was built successfully. Ready to install.
+#15 50.18 make -C doc comments-install
+#15 50.19 make[1]: Entering directory '/usr/src/postgis/doc'
+#15 50.19 make -f Makefile.comments install
+#15 50.19 make[2]: Entering directory '/usr/src/postgis/doc'
+#15 50.19 /bin/mkdir -p '/usr/local/share/postgresql/contrib/postgis-3.7'
+#15 50.21 /usr/bin/install -c -m 644  postgis_comments.sql raster_comments.sql topology_comments.sql sfcgal_comments.sql '/usr/local/share/postgresql/contrib/postgis-3.7/'
+#15 50.21 make[2]: Leaving directory '/usr/src/postgis/doc'
+#15 50.21 make[1]: Leaving directory '/usr/src/postgis/doc'
+#15 50.21 for s in liblwgeom libpgcommon postgis regress topology  doc loader utils extensions; do \
+#15 50.21 	echo "---- Making install in ${s}"; \
+#15 50.21 	make -C ${s} install || exit 1; \
+#15 50.21 done;
+#15 50.21 ---- Making install in liblwgeom
+#15 50.21 make[1]: Entering directory '/usr/src/postgis/liblwgeom'
+#15 50.21 make[1]: Nothing to be done for 'install'.
+#15 50.21 make[1]: Leaving directory '/usr/src/postgis/liblwgeom'
+#15 50.21 ---- Making install in libpgcommon
+#15 50.21 make[1]: Entering directory '/usr/src/postgis/libpgcommon'
+#15 50.21 make[1]: Nothing to be done for 'install'.
+#15 50.21 make[1]: Leaving directory '/usr/src/postgis/libpgcommon'
+#15 50.21 ---- Making install in postgis
+#15 50.21 make[1]: Entering directory '/usr/src/postgis/postgis'
+#15 50.22 clang-19 -Wno-ignored-attributes -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-unused-command-line-argument -Wno-compound-token-split-by-macro -Wno-format-truncation -O2  -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2    -flto=thin -emit-llvm -c -o postgis_module.bc postgis_module.c
+#15 50.22 make[1]: Leaving directory '/usr/src/postgis/postgis'
+#15 50.22 make[1]: clang-19: No such file or directory
+#15 50.22 make[1]: *** [/usr/local/lib/postgresql/pgxs/src/makefiles/../../src/Makefile.global:1104: postgis_module.bc] Error 127
+#15 50.22 make: *** [GNUmakefile:36: install] Error 1
+#15 ERROR: process "/bin/sh -c ./autogen.sh &&     ./configure     --without-protobuf     --without-raster &&     make with_llvm=no &&     make install" did not complete successfully: exit code: 2
+------
+ > [builder 8/8] RUN ./autogen.sh &&     ./configure     --without-protobuf     --without-raster &&     make with_llvm=no &&     make install:
+50.21 make[1]: Entering directory '/usr/src/postgis/libpgcommon'
+50.21 make[1]: Nothing to be done for 'install'.
+50.21 make[1]: Leaving directory '/usr/src/postgis/libpgcommon'
+50.21 ---- Making install in postgis
+50.21 make[1]: Entering directory '/usr/src/postgis/postgis'
+50.22 clang-19 -Wno-ignored-attributes -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-unused-command-line-argument -Wno-compound-token-split-by-macro -Wno-format-truncation -O2  -I../liblwgeom -I../liblwgeom -std=gnu11 -g -O2 -fno-math-errno -fno-signed-zeros -Wall -O2 -I../libpgcommon -I../deps/flatgeobuf     -I/usr/include/webp  -I/usr/include/libxml2  -I/usr/include/json-c  -DNDEBUG   -fPIC -DPIC -I. -I./ -I/usr/local/include/postgresql/server -I/usr/local/include/postgresql/internal -D_GNU_SOURCE  -I/usr/include/libxml2    -flto=thin -emit-llvm -c -o postgis_module.bc postgis_module.c
+50.22 make[1]: Leaving directory '/usr/src/postgis/postgis'
+50.22 make[1]: clang-19: No such file or directory
+50.22 make[1]: *** [/usr/local/lib/postgresql/pgxs/src/makefiles/../../src/Makefile.global:1104: postgis_module.bc] Error 127
+50.22 make: *** [GNUmakefile:36: install] Error 1
+------
+Dockerfile:46
+--------------------
+  45 |     
+  46 | >>> RUN ./autogen.sh && \
+  47 | >>>     ./configure \
+  48 | >>>     --without-protobuf \
+  49 | >>>     --without-raster && \
+  50 | >>>     make with_llvm=no && \
+  51 | >>>     make install
+  52 |     
+--------------------
+ERROR: failed to solve: process "/bin/sh -c ./autogen.sh &&     ./configure     --without-protobuf     --without-raster &&     make with_llvm=no &&     make install" did not complete successfully: exit code: 2
