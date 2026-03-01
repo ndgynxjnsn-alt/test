@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  superset-db:
+    image: my-offline-timescale:pg18
+    container_name: superset-postgres
+    environment:
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: superset_password
+      POSTGRES_DB: geospatial_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  pgdata:
